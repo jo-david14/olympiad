@@ -1,0 +1,56 @@
+{% extends 'core/base.html' %}
+{% block title %}Présentation — Olympiades{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">À propos</div>
+    <h1>Présentation des <span>Olympiades</span></h1>
+    <p>Découvrez l'histoire, les valeurs et le parrain de notre olympiade.</p>
+  </div>
+</div>
+
+<main>
+
+  <section style="margin-bottom:80px;">
+    <div class="section-title">L'Olympiade</div>
+    {% if presentation %}
+    <div style="margin-top:32px;display:grid;grid-template-columns:{% if presentation.image %}2fr 1fr{% else %}1fr{% endif %};gap:48px;align-items:start;">
+      <div style="font-size:16px;color:var(--texte-doux);line-height:1.9;white-space:pre-line;">{{ presentation.texte }}</div>
+      {% if presentation.image %}
+      <img src="{{ presentation.image.url }}" alt="Olympiade" style="width:100%;border-radius:12px;box-shadow:0 12px 40px rgba(10,34,64,0.15);">
+      {% endif %}
+    </div>
+    {% else %}
+    <div style="background:var(--gris);border-radius:12px;padding:40px;text-align:center;color:var(--texte-doux);margin-top:32px;">
+      <div style="font-size:48px;margin-bottom:16px;">📋</div>
+      <p>Ajoutez la présentation depuis l'<a href="/admin/" style="color:var(--or);">interface d'administration</a>.</p>
+    </div>
+    {% endif %}
+  </section>
+
+  {% if parrain_actuel %}
+  <section>
+    <div class="section-title">Le Parrain — Édition {{ parrain_actuel.annee }}</div>
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start;margin-top:32px;">
+      <div style="text-align:center;">
+        {% if parrain_actuel.photo %}
+        <img src="{{ parrain_actuel.photo.url }}" alt="{{ parrain_actuel.nom_complet }}"
+             style="width:100%;max-width:300px;border-radius:12px;box-shadow:0 12px 40px rgba(10,34,64,0.15);">
+        {% else %}
+        <div style="width:240px;height:280px;background:var(--gris);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:64px;margin:0 auto;">👤</div>
+        {% endif %}
+      </div>
+      <div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:30px;color:var(--bleu);margin-bottom:8px;">{{ parrain_actuel.nom_complet }}</h2>
+        {% if parrain_actuel.titre %}
+        <p style="color:var(--or);font-weight:600;font-size:17px;margin-bottom:20px;">{{ parrain_actuel.titre }}</p>
+        {% endif %}
+        <div style="font-size:16px;color:var(--texte-doux);line-height:1.9;white-space:pre-line;">{{ parrain_actuel.biographie }}</div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+</main>
+{% endblock %}

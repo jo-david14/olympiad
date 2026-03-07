@@ -1,0 +1,185 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Olympiades ENSAE{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bleu:       #003B73;
+      --bleu-vif:   #0065B3;
+      --bleu-clair: #E8F1FA;
+      --or:         #B8962E;
+      --or-clair:   #F5E6B8;
+      --blanc:      #FFFFFF;
+      --gris-bg:    #F7F8FA;
+      --gris-bord:  #DDE3EC;
+      --texte:      #1A1A2E;
+      --texte-doux: #5A6478;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--gris-bg); color: var(--texte); font-size: 15px; line-height: 1.7; }
+
+    .topbar { background: var(--bleu); padding: 6px 0; border-bottom: 2px solid var(--or); }
+    .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar span { color: rgba(255,255,255,0.65); font-size: 12px; letter-spacing: 0.5px; }
+    .topbar a { color: rgba(255,255,255,0.65); font-size: 12px; text-decoration: none; margin-left: 20px; transition: color 0.2s; }
+    .topbar a:hover { color: var(--or-clair); }
+
+    nav { background: var(--blanc); box-shadow: 0 1px 0 var(--gris-bord), 0 4px 24px rgba(0,59,115,0.07); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-logo img { height: 46px; width: auto; }
+    .nav-logo-sep { width: 1px; height: 32px; background: var(--gris-bord); }
+    .nav-logo-text { line-height: 1.2; }
+    .nav-logo-text strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 700; color: var(--bleu); letter-spacing: 0.3px; }
+    .nav-logo-text small { font-size: 10.5px; color: var(--texte-doux); letter-spacing: 1.2px; text-transform: uppercase; font-weight: 500; }
+
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+    .nav-links a { color: var(--texte-doux); text-decoration: none; padding: 8px 13px; border-radius: 6px; font-size: 13px; font-weight: 500; letter-spacing: 0.2px; transition: all 0.18s; position: relative; }
+    .nav-links a:hover { color: var(--bleu-vif); background: var(--bleu-clair); }
+    .nav-links a.active { color: var(--bleu); font-weight: 600; }
+    .nav-links a.active::after { content: ''; position: absolute; bottom: -4px; left: 13px; right: 13px; height: 2px; background: var(--or); border-radius: 2px; }
+    .nav-links .nav-cta { background: var(--bleu); color: white !important; padding: 8px 18px; border-radius: 6px; margin-left: 8px; font-weight: 600; }
+    .nav-links .nav-cta:hover { background: var(--bleu-vif); }
+    .nav-links .nav-cta.active::after { display: none; }
+
+    .nav-hamburger { display: none; background: none; border: 1px solid var(--gris-bord); border-radius: 6px; cursor: pointer; padding: 8px 10px; }
+    .nav-hamburger span { display: block; width: 20px; height: 2px; background: var(--bleu); margin: 4px 0; border-radius: 2px; }
+
+    @media (max-width: 900px) {
+      .topbar { display: none; }
+      .nav-hamburger { display: block; }
+      .nav-links { display: none; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: white; border-top: 1px solid var(--gris-bord); padding: 12px 24px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 12px; border-radius: 6px; }
+      .nav-links a.active::after { display: none; }
+      .nav-links .nav-cta { margin-left: 0; margin-top: 8px; text-align: center; }
+    }
+
+    .hero { background: linear-gradient(135deg, var(--bleu) 0%, #004E9A 55%, #0065B3 100%); color: white; padding: 90px 32px 70px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; opacity: 0.04; background-image: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px), repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px); }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--or), #E8B84B, var(--or)); }
+    .hero-content { position: relative; max-width: 680px; margin: 0 auto; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: var(--or-clair); font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 7px 20px; border-radius: 30px; margin-bottom: 24px; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5.5vw, 58px); font-weight: 700; line-height: 1.1; margin-bottom: 20px; letter-spacing: -0.5px; }
+    .hero h1 em { color: var(--or-clair); font-style: normal; }
+    .hero p { font-size: 16px; opacity: 0.78; max-width: 480px; margin: 0 auto; font-weight: 300; }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 64px 32px; }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--or); margin-bottom: 10px; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 700; color: var(--bleu); line-height: 1.15; margin-bottom: 14px; }
+    .section-divider { width: 40px; height: 3px; background: var(--or); border-radius: 2px; margin-bottom: 20px; }
+    .section-subtitle { color: var(--texte-doux); font-size: 15px; margin-bottom: 40px; max-width: 560px; }
+
+    .card { background: white; border: 1px solid var(--gris-bord); border-radius: 10px; overflow: hidden; transition: transform 0.22s, box-shadow 0.22s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,59,115,0.11); }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 26px; border-radius: 7px; font-weight: 600; font-size: 13.5px; letter-spacing: 0.2px; text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+    .btn-primary { background: var(--bleu); color: white; }
+    .btn-primary:hover { background: var(--bleu-vif); box-shadow: 0 6px 20px rgba(0,59,115,0.3); transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, var(--or), #D4AC50); color: white; }
+    .btn-gold:hover { box-shadow: 0 6px 20px rgba(184,150,46,0.35); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--bleu); color: var(--bleu); }
+    .btn-outline:hover { background: var(--bleu); color: white; }
+
+    .messages-list { list-style: none; max-width: 1200px; margin: 16px auto; padding: 0 32px; }
+    .messages-list li { padding: 13px 20px; border-radius: 8px; margin-bottom: 10px; font-weight: 500; font-size: 14px; }
+    .messages-list .success { background: #EAF7EF; color: #1A6B3A; border-left: 4px solid #28a745; }
+    .messages-list .error { background: #FEF0F0; color: #8B1A1A; border-left: 4px solid #dc3545; }
+
+    footer { background: var(--bleu); color: rgba(255,255,255,0.7); padding: 52px 32px 24px; margin-top: 80px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2.5fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-logo { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .footer-logo img { height: 42px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; }
+    .footer-logo-text strong { font-family: 'Cormorant Garamond', serif; color: white; font-size: 18px; display: block; }
+    .footer-logo-text small { font-size: 11px; opacity: 0.55; letter-spacing: 1px; text-transform: uppercase; }
+    footer h4 { color: rgba(255,255,255,0.4); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; margin-bottom: 16px; }
+    footer a { color: rgba(255,255,255,0.65); text-decoration: none; display: block; margin-bottom: 10px; font-size: 13.5px; transition: color 0.2s; }
+    footer a:hover { color: var(--or-clair); }
+    .footer-bottom { max-width: 1200px; margin: 22px auto 0; display: flex; justify-content: space-between; font-size: 12px; opacity: 0.4; }
+    @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr; gap: 28px; } }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>École Nationale de la Statistique et de l'Analyse Économique</span>
+    <div>
+      <a href="/admin/">Administration</a>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="{% url 'accueil' %}" class="nav-logo">
+      <img src="{% static 'core/img/logo_ensae.png' %}" alt="Logo ENSAE">
+      <div class="nav-logo-sep"></div>
+      <div class="nav-logo-text">
+        <strong>Olympiades ENSAE</strong>
+        <small>Excellence académique</small>
+      </div>
+    </a>
+    <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links">
+      <a href="{% url 'accueil' %}" {% if request.resolver_match.url_name == 'accueil' %}class="active"{% endif %}>Accueil</a>
+      <a href="{% url 'presentation' %}" {% if request.resolver_match.url_name == 'presentation' %}class="active"{% endif %}>Présentation</a>
+      <a href="{% url 'coordinateurs' %}" {% if request.resolver_match.url_name == 'coordinateurs' %}class="active"{% endif %}>Coordinateurs</a>
+      <a href="{% url 'laureats' %}" {% if request.resolver_match.url_name == 'laureats' %}class="active"{% endif %}>Lauréats</a>
+      <a href="{% url 'epreuves' %}" {% if request.resolver_match.url_name == 'epreuves' %}class="active"{% endif %}>Épreuves</a>
+      <a href="{% url 'blog_liste' %}" {% if 'blog' in request.resolver_match.url_name %}class="active"{% endif %}>Blog</a>
+      <a href="{% url 'contact' %}" class="nav-cta {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a>
+    </div>
+  </div>
+</nav>
+
+{% if messages %}
+<ul class="messages-list">
+  {% for message in messages %}
+  <li class="{{ message.tags }}">{{ message }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">
+        <img src="{% static 'core/img/logo_ensae.png' %}" alt="Logo ENSAE">
+        <div class="footer-logo-text">
+          <strong>Olympiades ENSAE</strong>
+          <small>Excellence académique</small>
+        </div>
+      </div>
+      <p style="font-size:13.5px;line-height:1.7;max-width:320px;">Promouvoir l'excellence académique et récompenser le mérite des élèves à travers des compétitions rigoureuses.</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <a href="{% url 'presentation' %}">Présentation</a>
+      <a href="{% url 'coordinateurs' %}">Coordinateurs</a>
+      <a href="{% url 'laureats' %}">Lauréats</a>
+      <a href="{% url 'epreuves' %}">Épreuves</a>
+      <a href="{% url 'blog_liste' %}">Blog</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
+    <div>
+      <h4>Administration</h4>
+      <a href="/admin/">Espace admin</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© {% now "Y" %} Olympiades ENSAE — Tous droits réservés</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+{% extends 'core/base.html' %}
+{% block title %}Blog — Olympiades ENSAE{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✍ Actualités</div>
+    <h1>Le <em>Blog</em></h1>
+    <p>Articles, actualités et annonces des olympiades de l'ENSAE.</p>
+  </div>
+</div>
+
+<main>
+
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:16px;">
+    <div>
+      <div class="section-label">Tous les articles</div>
+      <div class="section-title" style="margin-bottom:0;">Publications</div>
+    </div>
+    <span style="color:var(--texte-doux);font-size:14px;">{{ articles|length }} article(s) publié(s)</span>
+  </div>
+
+  {% if articles %}
+
+  <!-- Article mis en avant (le premier) -->
+  {% with article=articles.0 %}
+  <a href="{{ article.get_absolute_url }}" style="text-decoration:none;display:block;margin-bottom:40px;">
+    <div class="card" style="display:grid;grid-template-columns:1fr 1fr;min-height:320px;">
+      {% if article.image_une %}
+      <img src="{{ article.image_une.url }}" alt="{{ article.titre }}" style="width:100%;height:100%;object-fit:cover;min-height:300px;">
+      {% else %}
+      <div style="background:linear-gradient(135deg,var(--bleu),var(--bleu-vif));display:flex;align-items:center;justify-content:center;min-height:300px;">
+        <svg width="48" height="48" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+      </div>
+      {% endif %}
+      <div style="padding:40px 36px;display:flex;flex-direction:column;justify-content:center;">
+        <div style="display:inline-block;background:var(--bleu-clair);color:var(--bleu-vif);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:18px;width:fit-content;">
+          À la une
+        </div>
+        <p style="font-size:11px;color:var(--or);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">
+          {{ article.date_publication|date:"d F Y" }} · {{ article.auteur }}
+        </p>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--bleu);margin-bottom:14px;line-height:1.2;">{{ article.titre }}</h2>
+        <p style="color:var(--texte-doux);font-size:14.5px;line-height:1.7;">{{ article.resume|default:article.contenu|truncatewords:35|striptags }}</p>
+        <div style="margin-top:24px;">
+          <span class="btn btn-primary" style="padding:10px 22px;font-size:13px;">Lire l'article →</span>
+        </div>
+      </div>
+    </div>
+  </a>
+  {% endwith %}
+
+  <!-- Reste des articles -->
+  {% if articles|length > 1 %}
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">
+    {% for article in articles %}
+    {% if not forloop.first %}
+    <a href="{{ article.get_absolute_url }}" style="text-decoration:none;">
+      <div class="card" style="height:100%;display:flex;flex-direction:column;">
+        {% if article.image_une %}
+        <img src="{{ article.image_une.url }}" alt="{{ article.titre }}" style="width:100%;height:190px;object-fit:cover;">
+        {% else %}
+        <div style="height:140px;background:linear-gradient(135deg,var(--bleu),var(--bleu-vif));display:flex;align-items:center;justify-content:center;">
+          <svg width="32" height="32" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        </div>
+        {% endif %}
+        <div style="padding:22px 24px;flex:1;display:flex;flex-direction:column;">
+          <p style="font-size:11px;color:var(--or);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">
+            {{ article.date_publication|date:"d F Y" }} · {{ article.auteur }}
+          </p>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--bleu);margin-bottom:10px;line-height:1.25;">{{ article.titre }}</h3>
+          <p style="color:var(--texte-doux);font-size:13.5px;line-height:1.65;flex:1;">{{ article.resume|default:article.contenu|truncatewords:20|striptags }}</p>
+          <div style="margin-top:16px;">
+            <span style="color:var(--bleu-vif);font-size:13px;font-weight:600;">Lire la suite →</span>
+          </div>
+        </div>
+      </div>
+    </a>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% else %}
+  <div style="background:white;border:1px solid var(--gris-bord);border-radius:12px;padding:72px;text-align:center;color:var(--texte-doux);">
+    <div style="width:64px;height:64px;background:var(--bleu-clair);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+      <svg width="28" height="28" fill="none" stroke="var(--bleu-vif)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+    </div>
+    <h3 style="font-family:'Cormorant Garamond',serif;color:var(--bleu);font-size:24px;margin-bottom:10px;">Aucun article publié</h3>
+    <p style="font-size:14px;">Ajoutez des articles depuis l'<a href="/admin/" style="color:var(--bleu-vif);">interface d'administration</a>.</p>
+  </div>
+  {% endif %}
+
+</main>
+{% endblock %}
