@@ -4,9 +4,9 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get('SECRET_KEY', 'changeme-en-production')
+SECRET_KEY = os.environ.get('SECRET_KEY', 'changeme-en-production-x7k#mP2q$nL9wR4vJ8')
 
-DEBUG = os.environ.get('DEBUG', 'False') == 'True'
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = ['*']
 
@@ -53,7 +53,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'olympiad.wsgi.application'
 
-# Base de données — PostgreSQL sur Railway, SQLite en local
 DATABASE_URL = os.environ.get('DATABASE_URL')
 if DATABASE_URL:
     DATABASES = {
@@ -97,31 +96,3 @@ CKEDITOR_CONFIGS = {
         'width': '100%',
     },
 }
-```
-
----
-
-## Étape 3 — Créer les fichiers de déploiement
-
-### Créer `Procfile` à la racine du projet
-```
-web: gunicorn olympiad.wsgi --log-file -
-```
-
-### Créer `runtime.txt` à la racine du projet
-```
-python-3.11.0
-```
-
-### Créer `.gitignore` à la racine du projet
-```
-venv/
-.venv/
-__pycache__/
-*.pyc
-*.pyo
-db.sqlite3
-staticfiles/
-media/
-.env
-*.log
