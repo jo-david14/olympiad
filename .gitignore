@@ -2,7 +2,6 @@
 .venv/
 venv/
 media/
-staticfiles/
 db.sqlite3
 main.py
 __pycache__/
