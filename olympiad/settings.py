@@ -8,7 +8,7 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'changeme-en-production-x7k#mP2q$nL9wR
 
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['.vercel.app']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
