@@ -1,14 +1,20 @@
 {% extends 'core/base.html' %}
 {% block title %}Présentation — Olympiades ENSAE{% endblock %}
-{% block description %}Les Olympiades de mathématiques de l'ENSAE : le concours, les élèves concernés et le parrain de l'édition.{% endblock %}
+{% block description %}Créées en 2022, les Olympiades de mathématiques de l'ENSAE s'adressent aux élèves de Première et de Terminale scientifiques : statistique, probabilités, science des données et économie.{% endblock %}
 
 {% block content %}
 <style>
   .pres { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: start; margin-bottom: 88px; }
-  .pres.sans-image { grid-template-columns: minmax(0, 1fr); }
-  .lecture { font-size: 17px; line-height: 1.8; color: var(--texte); max-width: 66ch; white-space: pre-line; }
-  .pres figure img { width: 100%; border-radius: 4px; display: block; }
-  .vide { color: var(--texte-doux); font-size: 16px; max-width: 60ch; }
+  .lecture { font-size: 17px; line-height: 1.8; color: var(--texte); max-width: 66ch; }
+  .lecture p + p { margin-top: 18px; }
+  .parrain-p .lecture { white-space: pre-line; }
+  .bref { border-top: 2px solid var(--bleu); padding-top: 16px; }
+  .bref h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--bleu); margin-bottom: 8px; }
+  .bref dl > div { padding: 12px 0; border-bottom: 1px solid var(--gris-bord); }
+  .bref dt { font-size: 13.5px; color: var(--texte-doux); }
+  .bref dd { font-size: 15.5px; font-weight: 500; color: var(--texte); }
+  .bref figure { margin-top: 24px; }
+  .bref figure img { width: 100%; border-radius: 4px; display: block; }
 
   .parrain-p { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 48px; border-top: 2px solid var(--bleu); scroll-margin-top: 90px; }
   .parrain-p img, .parrain-p .sans-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: var(--bleu-clair); }
@@ -31,21 +37,29 @@
 
 <main>
 
-  <section class="pres{% if not presentation.image %} sans-image{% endif %}" aria-label="Le concours">
-    {% if presentation %}
+  <section class="pres" aria-labelledby="titre-concours">
     <div>
-      <h2 class="titre-section" style="margin-bottom:20px;">{{ presentation.titre }}</h2>
-      <div class="lecture">{{ presentation.texte }}</div>
+      <h2 class="titre-section" id="titre-concours" style="margin-bottom:20px;">Le concours</h2>
+      <div class="lecture">
+        <p>Les Olympiades de mathématiques de l'ENSAE ont été créées en 2022 à l'initiative de l'ancien président de la Junior Entreprise de l'ENSAE.</p>
+        <p>Elles s'adressent aux élèves des séries scientifiques de Première et de Terminale, et veulent contribuer à leur culture mathématique.</p>
+        <p>Les exercices proposés sont d'un niveau élevé. Ils s'inspirent des matières enseignées à l'ENSAE : la statistique, les probabilités, la science des données et l'économie.</p>
+      </div>
+      <p style="margin-top:28px;"><a class="lien" href="{% url 'epreuves' %}">Voir les sujets des éditions précédentes</a></p>
     </div>
-    {% if presentation.image %}
-    <figure><img loading="lazy" decoding="async" src="{{ presentation.image.url }}" alt=""></figure>
-    {% endif %}
-    {% else %}
-    <div>
-      <h2 class="titre-section" style="margin-bottom:12px;">Le concours</h2>
-      <p class="vide">La présentation détaillée sera bientôt publiée. En attendant, les <a class="lien" href="{% url 'epreuves' %}">anciens sujets</a> donnent une bonne idée du niveau attendu.</p>
-    </div>
-    {% endif %}
+
+    <aside class="bref" aria-label="En bref">
+      <h3>En bref</h3>
+      <dl>
+        <div><dt>Création</dt><dd>2022</dd></div>
+        <div><dt>Élèves concernés</dt><dd>Première et Terminale, séries scientifiques</dd></div>
+        <div><dt>Épreuve</dt><dd>Mathématiques, 4 heures</dd></div>
+        <div><dt>Thèmes</dt><dd>Statistique, probabilités, science des données, économie</dd></div>
+      </dl>
+      {% if presentation.image %}
+      <figure><img loading="lazy" decoding="async" src="{{ presentation.image.url }}" alt=""></figure>
+      {% endif %}
+    </aside>
   </section>
 
   {% if parrain_actuel %}
