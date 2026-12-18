@@ -22,7 +22,7 @@
           <p>{{ article.resume|default:article.contenu|striptags|truncatewords:32 }}</p>
           <p style="margin-top:8px;font-size:13.5px;">Par {{ article.auteur }}</p>
         </div>
-        {% if article.image_une %}<img src="{{ article.image_une.url }}" alt="">{% endif %}
+        {% if article.image_une %}<img loading="lazy" decoding="async" src="{{ article.image_une.url }}" alt="">{% endif %}
       </a>
     </li>
     {% endfor %}
@@ -31,7 +31,6 @@
   <div style="max-width:60ch;">
     <h2 class="titre-section" style="margin-bottom:12px;">Aucun article pour l'instant</h2>
     <p style="color:var(--texte-doux);font-size:16px;">Les annonces et les résultats des prochaines éditions seront publiés ici. Les <a class="lien" href="{% url 'epreuves' %}">anciens sujets</a> sont déjà disponibles.</p>
-    {% if user.is_staff %}<p style="margin-top:12px;"><a class="lien" href="/admin/core/article/add/">Écrire un article</a></p>{% endif %}
   </div>
   {% endif %}
 </main>

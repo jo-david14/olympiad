@@ -1,5 +1,7 @@
 {% extends 'core/base.html' %}
 {% block title %}{{ article.titre }} — Olympiades ENSAE{% endblock %}
+{% block description %}{{ article.resume|default:article.contenu|striptags|truncatewords:30 }}{% endblock %}
+{% block og_title %}{{ article.titre }}{% endblock %}
 
 {% block content %}
 <style>
@@ -38,7 +40,7 @@
   {% if article.resume %}<p class="article-chapo">{{ article.resume }}</p>{% else %}<div style="border-bottom:2px solid var(--bleu);margin-bottom:36px;"></div>{% endif %}
 
   {% if article.image_une %}
-  <figure class="article-image"><img src="{{ article.image_une.url }}" alt=""></figure>
+  <figure class="article-image"><img loading="lazy" decoding="async" src="{{ article.image_une.url }}" alt=""></figure>
   {% endif %}
 
   <div class="article-content">

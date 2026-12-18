@@ -1,6 +1,6 @@
 {% extends 'core/base.html' %}
 {% load icones %}
-{% block title %}Accueil — Olympiades ENSAE{% endblock %}
+{% block title %}Olympiades ENSAE — Concours de mathématiques pour lycéens{% endblock %}
 
 {% block content %}
 <style>
@@ -107,7 +107,7 @@
   {% if parrain_actuel %}
   <section class="parrain" aria-labelledby="titre-parrain">
     {% if parrain_actuel.photo %}
-    <img src="{{ parrain_actuel.photo.url }}" alt="Portrait de {{ parrain_actuel.nom_complet }}">
+    <img loading="lazy" decoding="async" src="{{ parrain_actuel.photo.url }}" alt="Portrait de {{ parrain_actuel.nom_complet }}">
     {% else %}
     <div class="sans-photo" aria-hidden="true">{{ parrain_actuel.prenom|first }}{{ parrain_actuel.nom|first }}</div>
     {% endif %}
@@ -136,7 +136,7 @@
             <h3>{{ article.titre }}</h3>
             <p>{{ article.resume|default:article.contenu|striptags|truncatewords:28 }}</p>
           </div>
-          {% if article.image_une %}<img src="{{ article.image_une.url }}" alt="">{% endif %}
+          {% if article.image_une %}<img loading="lazy" decoding="async" src="{{ article.image_une.url }}" alt="">{% endif %}
         </a>
       </li>
       {% endfor %}
