@@ -1,83 +1,120 @@
 {% extends 'core/base.html' %}
+{% load icones %}
 {% block title %}Épreuves — Olympiades{% endblock %}
 
 {% block content %}
+<style>
+  .ep-filtres { background:white;border:1px solid var(--gris-bord);border-radius:12px;padding:24px;margin-bottom:40px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end; }
+  .ep-filtres .champ { flex:1;min-width:150px; }
+  .ep-filtres label { display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--texte-doux);margin-bottom:8px; }
+  .ep-filtres select { width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:white; }
+  .ep-annee { display:flex;align-items:center;gap:14px;margin:36px 0 16px; }
+  .ep-annee:first-of-type { margin-top:0; }
+  .ep-annee h2 { font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--bleu);line-height:1; }
+  .ep-annee .edition { font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--or);background:var(--or-clair);padding:4px 12px;border-radius:20px; }
+  .ep-annee::after { content:'';flex:1;height:1px;background:var(--gris-bord); }
+  .ep-liste { display:grid;gap:14px; }
+  .ep-carte { background:white;border:1px solid var(--gris-bord);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;transition:box-shadow .2s,transform .2s; }
+  .ep-carte:hover { box-shadow:0 8px 24px rgba(0,59,115,.08);transform:translateY(-1px); }
+  .ep-icone { width:50px;height:50px;background:linear-gradient(135deg,var(--bleu),var(--bleu-vif));color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+  .ep-carte h3 { font-size:16px;font-weight:600;color:var(--bleu);margin-bottom:6px; }
+  .ep-tags { display:flex;gap:8px;flex-wrap:wrap; }
+  .ep-tag { display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 10px;border-radius:10px;background:var(--gris-bg);color:var(--texte-doux); }
+  .ep-tag.mat { background:var(--bleu-clair);color:var(--bleu); }
+  .ep-tag.cls { background:rgba(184,150,46,.12);color:var(--or); }
+  .ep-btn { display:inline-flex;align-items:center;gap:7px;padding:9px 18px;font-size:13px; }
+  .ep-btn svg, .ep-tag svg, .ep-filtres svg { flex-shrink:0; }
+  .ep-indispo { color:#9aa3b2;border:2px dashed var(--gris-bord);border-radius:8px; }
+  .ep-vide { background:white;border:1px solid var(--gris-bord);border-radius:12px;padding:60px;text-align:center;color:var(--texte-doux); }
+</style>
+
 <div class="hero">
   <div class="hero-content">
-    <div class="hero-badge">Archive</div>
-    <h1>Anciennes <span>Épreuves</span></h1>
-    <p>Consultez et téléchargez les épreuves passées avec leurs corrections.</p>
+    <div class="hero-badge">{% icone 'dossier' 14 %} Archive</div>
+    <h1>Anciennes <em>Épreuves</em></h1>
+    <p>Sujets et corrigés des {{ nb_editions }} éditions des Olympiades ENSAE, à consulter et télécharger librement.</p>
   </div>
 </div>
 
 <main>
 
-  <form method="get" style="background:white;border:1px solid #E8E5DC;border-radius:12px;padding:24px;margin-bottom:40px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;">
-    <div style="flex:1;min-width:160px;">
-      <label style="display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--texte-doux);margin-bottom:8px;">Année</label>
-      <select name="annee" style="width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:white;">
+  <form method="get" class="ep-filtres">
+    <div class="champ">
+      <label>{% icone 'calendrier' 14 %} Année</label>
+      <select name="annee">
         <option value="">Toutes les années</option>
         {% for annee in annees %}
         <option value="{{ annee }}" {% if filtre_annee == annee|stringformat:"s" %}selected{% endif %}>{{ annee }}</option>
         {% endfor %}
       </select>
     </div>
-    <div style="flex:1;min-width:160px;">
-      <label style="display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--texte-doux);margin-bottom:8px;">Matière</label>
-      <select name="matiere" style="width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:white;">
+    <div class="champ">
+      <label>{% icone 'classe' 14 %} Classe</label>
+      <select name="classe">
+        <option value="">Toutes les classes</option>
+        <option value="premiere" {% if filtre_classe == 'premiere' %}selected{% endif %}>Première</option>
+        <option value="terminale" {% if filtre_classe == 'terminale' %}selected{% endif %}>Terminale</option>
+      </select>
+    </div>
+    {% if matieres|length > 1 %}
+    <div class="champ">
+      <label>{% icone 'matiere' 14 %} Matière</label>
+      <select name="matiere">
         <option value="">Toutes les matières</option>
         {% for mat in matieres %}
         <option value="{{ mat.id }}" {% if filtre_matiere == mat.id|stringformat:"s" %}selected{% endif %}>{{ mat.nom }}</option>
         {% endfor %}
       </select>
     </div>
-    <div style="flex:1;min-width:160px;">
-      <label style="display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--texte-doux);margin-bottom:8px;">Niveau</label>
-      <select name="niveau" style="width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:white;">
-        <option value="">Tous les niveaux</option>
-        <option value="lycee" {% if filtre_niveau == 'lycee' %}selected{% endif %}>Lycée</option>
-        <option value="college" {% if filtre_niveau == 'college' %}selected{% endif %}>Collège</option>
-        <option value="superieur" {% if filtre_niveau == 'superieur' %}selected{% endif %}>Supérieur</option>
-      </select>
-    </div>
+    {% endif %}
     <div style="display:flex;gap:10px;">
-      <button type="submit" class="btn btn-primary">Filtrer</button>
-      <a href="{% url 'epreuves' %}" class="btn btn-outline">Réinitialiser</a>
+      <button type="submit" class="btn btn-primary ep-btn">{% icone 'filtre' 16 %}Filtrer</button>
+      <a href="{% url 'epreuves' %}" class="btn btn-outline ep-btn">{% icone 'reinitialiser' 16 %}Réinitialiser</a>
     </div>
   </form>
 
-  {% if epreuves %}
-  <p style="color:var(--texte-doux);margin-bottom:24px;"><strong>{{ epreuves|length }}</strong> épreuve(s) trouvée(s)</p>
-  <div style="display:grid;gap:16px;">
-    {% for ep in epreuves %}
-    <div class="card" style="padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
-      <div style="display:flex;align-items:center;gap:16px;flex:1;">
-        <div style="width:50px;height:50px;background:linear-gradient(135deg,var(--bleu),var(--bleu-moyen));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">📄</div>
+  {% if par_annee %}
+  <p style="color:var(--texte-doux);margin-bottom:28px;"><strong>{{ nb_epreuves }}</strong> épreuve{{ nb_epreuves|pluralize }} trouvée{{ nb_epreuves|pluralize }}</p>
+
+  {% for groupe in par_annee %}
+  <div class="ep-annee">
+    <h2>{{ groupe.annee }}</h2>
+    {% if groupe.edition %}<span class="edition">{{ groupe.edition }}</span>{% endif %}
+  </div>
+  <div class="ep-liste">
+    {% for ep in groupe.epreuves %}
+    <div class="ep-carte">
+      <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:240px;">
+        <div class="ep-icone" title="{{ ep.matiere }}">{% icone_matiere ep.matiere 26 %}</div>
         <div>
-          <h3 style="font-size:16px;font-weight:600;color:var(--bleu);margin-bottom:4px;">{{ ep.titre }}</h3>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <span style="font-size:12px;background:rgba(10,34,64,0.08);color:var(--bleu);padding:2px 10px;border-radius:10px;">{{ ep.matiere.nom }}</span>
-            <span style="font-size:12px;background:rgba(200,150,62,0.12);color:var(--or);padding:2px 10px;border-radius:10px;">{{ ep.annee }}</span>
-            <span style="font-size:12px;background:var(--gris);color:var(--texte-doux);padding:2px 10px;border-radius:10px;">{{ ep.get_niveau_display }}</span>
+          <h3>{{ ep.titre }}</h3>
+          <div class="ep-tags">
+            <span class="ep-tag mat">{% icone_matiere ep.matiere 13 %}{{ ep.matiere }}</span>
+            <span class="ep-tag cls">{% icone 'classe' 13 %}{{ ep.niveau }}</span>
+            {% if ep.duree %}<span class="ep-tag">{% icone 'horloge' 13 %}{{ ep.duree }}</span>{% endif %}
           </div>
         </div>
       </div>
-      <div style="display:flex;gap:10px;flex-shrink:0;">
-        <a href="{{ ep.fichier_epreuve.url }}" target="_blank" class="btn btn-primary" style="padding:9px 18px;font-size:13px;">⬇ Épreuve</a>
-        {% if ep.fichier_correction %}
-        <a href="{{ ep.fichier_correction.url }}" target="_blank" class="btn btn-outline" style="padding:9px 18px;font-size:13px;">✓ Correction</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        {% if ep.url_sujet %}
+        <a href="{{ ep.url_sujet }}" target="_blank" rel="noopener" class="btn btn-primary ep-btn">{% icone 'telecharger' 16 %}Sujet</a>
+        {% endif %}
+        {% if ep.url_corrige %}
+        <a href="{{ ep.url_corrige }}" target="_blank" rel="noopener" class="btn btn-outline ep-btn">{% icone 'correction' 16 %}Corrigé</a>
         {% else %}
-        <span style="padding:9px 18px;font-size:13px;color:#aaa;border:2px solid #eee;border-radius:8px;">Pas de correction</span>
+        <span class="ep-btn ep-indispo">{% icone 'sans-correction' 16 %}Corrigé indisponible</span>
         {% endif %}
       </div>
     </div>
     {% endfor %}
   </div>
+  {% endfor %}
+
   {% else %}
-  <div style="background:var(--gris);border-radius:12px;padding:60px;text-align:center;color:var(--texte-doux);">
-    <div style="font-size:56px;margin-bottom:16px;">📁</div>
-    <h3 style="font-family:'Playfair Display',serif;color:var(--bleu);margin-bottom:10px;">Aucune épreuve disponible</h3>
-    <p>{% if filtre_annee or filtre_matiere or filtre_niveau %}Aucune épreuve ne correspond à votre recherche.{% else %}Les épreuves seront ajoutées prochainement.{% endif %}</p>
+  <div class="ep-vide">
+    <div style="color:var(--bleu);opacity:.55;margin-bottom:16px;display:flex;justify-content:center;">{% icone 'dossier-vide' 56 %}</div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--bleu);margin-bottom:10px;">Aucune épreuve trouvée</h3>
+    <p>Aucune épreuve ne correspond à votre recherche.</p>
   </div>
   {% endif %}
 
