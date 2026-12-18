@@ -11,7 +11,7 @@
 
 <main>
   {% if articles %}
-  <p style="color:var(--texte-doux);margin-bottom:20px;"><strong style="color:var(--bleu);">{{ articles|length }} article{{ articles|length|pluralize }}</strong>, du plus récent au plus ancien</p>
+  <p style="color:var(--texte-doux);margin-bottom:20px;"><strong style="color:var(--encre);">{{ articles|length }} article{{ articles|length|pluralize }}</strong>, du plus récent au plus ancien</p>
   <ul class="index">
     {% for article in articles %}
     <li>

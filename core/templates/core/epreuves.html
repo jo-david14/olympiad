@@ -9,18 +9,18 @@
   /* Barre : compteur + choix de la classe */
   .ep-barre { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 36px; }
   .ep-barre p { color: var(--texte-doux); font-size: 15px; margin: 0; }
-  .ep-barre p strong { color: var(--bleu); }
-  .ep-choix { display: inline-flex; background: white; border: 1px solid var(--gris-bord); border-radius: 8px; padding: 3px; }
+  .ep-barre p strong { color: var(--encre); }
+  .ep-choix { display: inline-flex; background: var(--surface); border: 1px solid var(--gris-bord); border-radius: 8px; padding: 3px; }
   .ep-choix a { padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; color: var(--texte-doux); text-decoration: none; }
-  .ep-choix a:hover { color: var(--bleu); }
-  .ep-choix a[aria-current="page"] { background: var(--bleu); color: white; }
+  .ep-choix a:hover { color: var(--encre); }
+  .ep-choix a[aria-current="page"] { background: var(--plein); color: white; }
 
   /* Tableau des éditions */
   .ep-tableau { display: grid; grid-template-columns: 136px repeat(var(--nb-col), minmax(0, 1fr)); column-gap: 20px; row-gap: 20px; }
-  .ep-entete { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--bleu); padding-bottom: 12px; border-bottom: 2px solid var(--bleu); }
+  .ep-entete { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--encre); padding-bottom: 12px; border-bottom: 2px solid var(--trait-fort); }
   .ep-edition { display: contents; }
   .ep-entete { margin-bottom: 4px; }
-  .ep-annee { font-family: 'Cormorant Garamond', serif; color: var(--bleu); line-height: 1; padding-top: 10px; }
+  .ep-annee { font-family: 'Cormorant Garamond', serif; color: var(--encre); line-height: 1; padding-top: 10px; }
   .ep-annee strong { display: block; font-size: 60px; font-weight: 600; font-variant-numeric: oldstyle-nums; letter-spacing: -1px; }
   .ep-annee span { display: block; margin-top: 8px; font-size: 18px; font-style: italic; color: var(--texte-doux); }
 
@@ -30,34 +30,34 @@
   .copie-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .copie-lien { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 6px; font-size: 13.5px; font-weight: 600; text-decoration: none; }
   .copie-lien small { font-weight: 400; opacity: .75; font-size: 12.5px; }
-  .copie-lien.sujet { background: var(--bleu); color: white; }
-  .copie-lien.sujet:hover { background: var(--bleu-vif); }
-  .copie-lien.corrige { background: white; color: var(--bleu); box-shadow: inset 0 0 0 1.5px var(--bleu); }
+  .copie-lien.sujet { background: var(--plein); color: white; }
+  .copie-lien.sujet:hover { background: var(--plein-survol); }
+  .copie-lien.corrige { background: var(--surface); color: var(--encre); box-shadow: inset 0 0 0 1.5px var(--trait-fort); }
   .copie-lien.corrige:hover { background: var(--bleu-clair); }
   .copie-absent { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--texte-doux); font-style: italic; }
-  .ep-vide { align-self: center; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; color: #8C95A6; }
+  .ep-vide { align-self: center; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; color: var(--texte-pale); }
 
   .ep a:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
 
   /* Épreuves ajoutées depuis l'administration */
   .ep-autres { margin-top: 64px; }
-  .ep-autres h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--bleu); margin-bottom: 8px; }
+  .ep-autres h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--encre); margin-bottom: 8px; }
   .ep-autres li { list-style: none; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid var(--gris-bord); }
-  .ep-autres .icone { color: var(--bleu); display: flex; }
+  .ep-autres .icone { color: var(--encre); display: flex; }
   .ep-autres .titre { flex: 1; min-width: 200px; }
-  .ep-autres .titre strong { display: block; color: var(--bleu); font-weight: 600; }
+  .ep-autres .titre strong { display: block; color: var(--encre); font-weight: 600; }
   .ep-autres .titre span { font-size: 13.5px; color: var(--texte-doux); }
 
   @media (max-width: 760px) {
     .ep-tableau { grid-template-columns: 1fr; }
     .ep-entete { display: none; }
     .ep-tableau { row-gap: 14px; }
-    .ep-annee { display: flex; align-items: baseline; gap: 12px; padding: 24px 0 0; margin-top: 18px; border-top: 2px solid var(--bleu); }
+    .ep-annee { display: flex; align-items: baseline; gap: 12px; padding: 24px 0 0; margin-top: 18px; border-top: 2px solid var(--trait-fort); }
     .ep-edition:first-of-type .ep-annee { margin-top: 0; }
     .ep-annee strong { font-size: 44px; }
     .ep-annee span { margin: 0; }
     .ep-vide { font-size: 17px; }
-    .copie-classe { display: block; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--bleu); line-height: 32px; }
+    .copie-classe { display: block; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--encre); line-height: 32px; }
     .copie-info { margin-top: 0; }
   }
 </style>
