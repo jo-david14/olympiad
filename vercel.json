@@ -1,10 +1,26 @@
 {
-    "builds": [{
-        "src": "olympiad/wsgi.py",
-        "use": "@vercel/python",
-        "config": { "maxLambdaSize": "50mb", "runtime": "python3.9" }
-    }],
+    "builds": [
+        {
+            "src": "olympiad/wsgi.py",
+            "use": "@vercel/python",
+            "config": { "maxLambdaSize": "50mb", "runtime": "python3.9" }
+        },
+        {
+            "src": "staticfiles/**",
+            "use": "@vercel/static"
+        }
+    ],
     "routes": [
+        {
+            "src": "/static/(.*)",
+            "dest": "/staticfiles/$1",
+            "headers": { "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800" }
+        },
+        {
+            "src": "/favicon.ico",
+            "dest": "/staticfiles/core/img/favicon.ico",
+            "headers": { "Cache-Control": "public, max-age=86400" }
+        },
         {
             "src": "/(.*)",
             "dest": "olympiad/wsgi.py"

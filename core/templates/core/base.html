@@ -6,7 +6,26 @@
   <meta name="google-site-verification" content="gPspwcE9B51TbQsHb-xlMOyUYMJfvRxP95jI8D3FwWc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Olympiades ENSAE{% endblock %}</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="{% block description %}Les Olympiades de mathématiques de l'ENSAE : un concours pour les élèves de Première et de Terminale. Anciens sujets et corrigés à télécharger.{% endblock %}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+
+  <link rel="icon" href="{% static 'core/img/favicon.ico' %}" sizes="48x48">
+  <link rel="icon" href="{% static 'core/img/icon-192.png' %}" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="{% static 'core/img/apple-touch-icon.png' %}">
+  <link rel="manifest" href="{% static 'core/site.webmanifest' %}">
+  <meta name="theme-color" content="#003B73">
+
+  <meta property="og:site_name" content="Olympiades ENSAE">
+  <meta property="og:title" content="{% block og_title %}Olympiades ENSAE{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'core/img/icon-512.png' %}">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebSite", "name": "Olympiades ENSAE", "alternateName": "Olympiades de mathématiques de l'ENSAE", "url": "{{ request.scheme }}://{{ request.get_host }}/"}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bleu:       #003B73;
@@ -33,7 +52,7 @@
     nav { background: var(--blanc); box-shadow: 0 1px 0 var(--gris-bord), 0 4px 24px rgba(0,59,115,0.07); position: sticky; top: 0; z-index: 100; }
     .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 68px; }
     .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-    .nav-logo img { height: 46px; width: auto; }
+    .nav-logo img { height: 40px; width: auto; }
     .nav-logo-sep { width: 1px; height: 32px; background: var(--gris-bord); }
     .nav-logo-text { line-height: 1.2; }
     .nav-logo-text strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 700; color: var(--bleu); letter-spacing: 0.3px; }
@@ -139,7 +158,7 @@
     footer { background: var(--bleu); color: rgba(255,255,255,0.7); padding: 52px 32px 24px; margin-top: 80px; }
     .footer-inner { max-width: 1136px; margin: 0 auto; display: grid; grid-template-columns: 2.5fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .footer-logo { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-    .footer-logo img { height: 42px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; }
+    .footer-logo img { height: 36px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; }
     .footer-logo-text strong { font-family: 'Cormorant Garamond', serif; color: white; font-size: 18px; display: block; }
     .footer-logo-text small { font-size: 11px; opacity: 0.55; letter-spacing: 1px; text-transform: uppercase; }
     footer h4 { color: rgba(255,255,255,0.5); font-size: 13px; font-weight: 600; margin-bottom: 14px; }
@@ -163,7 +182,7 @@
 <nav>
   <div class="nav-inner">
     <a href="{% url 'accueil' %}" class="nav-logo">
-      <img src="{% static 'core/img/logo_ensae.png' %}" alt="Logo ENSAE">
+      <img src="{% static 'core/img/logo_ensae_petit.png' %}" alt="Logo ENSAE" width="44" height="40">
       <div class="nav-logo-sep"></div>
       <div class="nav-logo-text">
         <strong>Olympiades ENSAE</strong>
@@ -197,7 +216,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-logo">
-        <img src="{% static 'core/img/logo_ensae.png' %}" alt="Logo ENSAE">
+        <img src="{% static 'core/img/logo_ensae_petit.png' %}" alt="" width="40" height="36" loading="lazy">
         <div class="footer-logo-text">
           <strong>Olympiades ENSAE</strong>
           <small>Excellence académique</small>

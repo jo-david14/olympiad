@@ -1,5 +1,6 @@
 {% extends 'core/base.html' %}
 {% block title %}Présentation — Olympiades ENSAE{% endblock %}
+{% block description %}Les Olympiades de mathématiques de l'ENSAE : le concours, les élèves concernés et le parrain de l'édition.{% endblock %}
 
 {% block content %}
 <style>
@@ -37,13 +38,12 @@
       <div class="lecture">{{ presentation.texte }}</div>
     </div>
     {% if presentation.image %}
-    <figure><img src="{{ presentation.image.url }}" alt=""></figure>
+    <figure><img loading="lazy" decoding="async" src="{{ presentation.image.url }}" alt=""></figure>
     {% endif %}
     {% else %}
     <div>
       <h2 class="titre-section" style="margin-bottom:12px;">Le concours</h2>
       <p class="vide">La présentation détaillée sera bientôt publiée. En attendant, les <a class="lien" href="{% url 'epreuves' %}">anciens sujets</a> donnent une bonne idée du niveau attendu.</p>
-      {% if user.is_staff %}<p class="vide" style="margin-top:12px;"><a class="lien" href="/admin/core/presentation/add/">Rédiger la présentation</a></p>{% endif %}
     </div>
     {% endif %}
   </section>
@@ -51,7 +51,7 @@
   {% if parrain_actuel %}
   <section class="parrain-p" id="parrain" aria-labelledby="titre-parrain">
     {% if parrain_actuel.photo %}
-    <img src="{{ parrain_actuel.photo.url }}" alt="Portrait de {{ parrain_actuel.nom_complet }}">
+    <img loading="lazy" decoding="async" src="{{ parrain_actuel.photo.url }}" alt="Portrait de {{ parrain_actuel.nom_complet }}">
     {% else %}
     <div class="sans-photo" aria-hidden="true">{{ parrain_actuel.prenom|first }}{{ parrain_actuel.nom|first }}</div>
     {% endif %}

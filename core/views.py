@@ -2,10 +2,16 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.conf import settings
 from django.templatetags.static import static
+from django.views.decorators.cache import cache_control
 
 from .archive_epreuves import ARCHIVE, CLASSES, EDITIONS
 from .models import Presentation, Parrain, Epreuve, Article, Message
 
+# Pages publiques : gardées 5 min par le CDN de Vercel, puis rafraîchies en arrière-plan.
+# Une modification faite dans l'admin apparaît donc en ligne en quelques minutes.
+page_publique = cache_control(public=True, max_age=0, s_maxage=300, stale_while_revalidate=86400)
+
+@page_publique
 def accueil(request):
     sujets_par_annee = {}
     for an, cl, _ in ARCHIVE:
@@ -22,6 +28,7 @@ def accueil(request):
     })
 
 
+@page_publique
 def presentation(request):
     return render(request, 'core/presentation.html', {
         'presentation': Presentation.objects.first(),
@@ -44,6 +51,7 @@ def _fichier(chemin):
     return {'url': static(chemin), 'taille': _taille_pdf(chemin)}
 
 
+@page_publique
 def epreuves(request):
     classe = request.GET.get('classe') or ''
     if classe not in CLASSES:
@@ -87,12 +95,14 @@ def contact(request):
     return render(request, 'core/contact.html', {'valeurs': valeurs})
 
 
+@page_publique
 def blog_liste(request):
     return render(request, 'core/blog_liste.html', {
         'articles': Article.objects.filter(statut='publie')
     })
 
 
+@page_publique
 def blog_detail(request, slug):
     article = get_object_or_404(Article, slug=slug, statut='publie')
     return render(request, 'core/blog_detail.html', {
