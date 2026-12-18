@@ -4,7 +4,6 @@
 
 {% block content %}
 <style>
-  .ep { --seyes-fin: #EAEFF8; --seyes: #D5DDF0; --marge: #C8434B; max-width: 1040px; }
 
   /* Barre : compteur + choix de la classe */
   .ep-barre { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 36px; }
@@ -24,17 +23,7 @@
   .ep-annee strong { display: block; font-size: 60px; font-weight: 600; font-variant-numeric: oldstyle-nums; letter-spacing: -1px; }
   .ep-annee span { display: block; margin-top: 8px; font-size: 18px; font-style: italic; color: var(--texte-doux); }
 
-  /* La copie : réglure Seyès + marge rouge */
-  .copie {
-    position: relative; min-height: 100%; padding: 16px 20px 18px 54px; border: 1px solid var(--seyes); border-radius: 2px;
-    background-color: white;
-    background-image:
-      linear-gradient(90deg, transparent 37px, var(--marge) 37px, var(--marge) 39px, transparent 39px),
-      repeating-linear-gradient(90deg, transparent 0 31px, var(--seyes-fin) 31px 32px),
-      repeating-linear-gradient(180deg, transparent 0 31px, var(--seyes) 31px 32px),
-      repeating-linear-gradient(180deg, transparent 0 7px, var(--seyes-fin) 7px 8px);
-    background-position: 0 0, 39px 0, 0 0, 0 0;
-  }
+  .ep .copie { min-height: 100%; }
   .copie-classe { display: none; }
   .copie-info { font-size: 14px; color: var(--texte-doux); line-height: 32px; margin: -2px 0 10px; }
   .copie-actions { display: flex; flex-wrap: wrap; gap: 10px; }

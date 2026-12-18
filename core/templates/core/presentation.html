@@ -1,53 +1,65 @@
 {% extends 'core/base.html' %}
-{% block title %}Présentation — Olympiades{% endblock %}
+{% block title %}Présentation — Olympiades ENSAE{% endblock %}
 
 {% block content %}
+<style>
+  .pres { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: start; margin-bottom: 88px; }
+  .pres.sans-image { grid-template-columns: minmax(0, 1fr); }
+  .lecture { font-size: 17px; line-height: 1.8; color: var(--texte); max-width: 66ch; white-space: pre-line; }
+  .pres figure img { width: 100%; border-radius: 4px; display: block; }
+  .vide { color: var(--texte-doux); font-size: 16px; max-width: 60ch; }
+
+  .parrain-p { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 48px; border-top: 2px solid var(--bleu); scroll-margin-top: 90px; }
+  .parrain-p img, .parrain-p .sans-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: var(--bleu-clair); }
+  .parrain-p .sans-photo { display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 72px; color: var(--bleu); }
+  .parrain-role { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; color: var(--texte-doux); margin-bottom: 4px; }
+  .parrain-titre { color: var(--bleu-vif); font-weight: 600; font-size: 15px; margin: 6px 0 24px; }
+
+  @media (max-width: 860px) {
+    .pres, .parrain-p { grid-template-columns: 1fr; gap: 32px; }
+    .parrain-p img, .parrain-p .sans-photo { max-width: 240px; }
+  }
+</style>
+
 <div class="hero">
   <div class="hero-content">
-    <div class="hero-badge">À propos</div>
-    <h1>Présentation des <span>Olympiades</span></h1>
-    <p>Découvrez l'histoire, les valeurs et le parrain de notre olympiade.</p>
+    <h1>Présentation</h1>
+    <p>Ce que sont les Olympiades de l'ENSAE, à qui elles s'adressent et qui les parraine cette année.</p>
   </div>
 </div>
 
 <main>
 
-  <section style="margin-bottom:80px;">
-    <div class="section-title">L'Olympiade</div>
+  <section class="pres{% if not presentation.image %} sans-image{% endif %}" aria-label="Le concours">
     {% if presentation %}
-    <div style="margin-top:32px;display:grid;grid-template-columns:{% if presentation.image %}2fr 1fr{% else %}1fr{% endif %};gap:48px;align-items:start;">
-      <div style="font-size:16px;color:var(--texte-doux);line-height:1.9;white-space:pre-line;">{{ presentation.texte }}</div>
-      {% if presentation.image %}
-      <img src="{{ presentation.image.url }}" alt="Olympiade" style="width:100%;border-radius:12px;box-shadow:0 12px 40px rgba(10,34,64,0.15);">
-      {% endif %}
+    <div>
+      <h2 class="titre-section" style="margin-bottom:20px;">{{ presentation.titre }}</h2>
+      <div class="lecture">{{ presentation.texte }}</div>
     </div>
+    {% if presentation.image %}
+    <figure><img src="{{ presentation.image.url }}" alt=""></figure>
+    {% endif %}
     {% else %}
-    <div style="background:var(--gris);border-radius:12px;padding:40px;text-align:center;color:var(--texte-doux);margin-top:32px;">
-      <div style="font-size:48px;margin-bottom:16px;">📋</div>
-      <p>Ajoutez la présentation depuis l'<a href="/admin/" style="color:var(--or);">interface d'administration</a>.</p>
+    <div>
+      <h2 class="titre-section" style="margin-bottom:12px;">Le concours</h2>
+      <p class="vide">La présentation détaillée sera bientôt publiée. En attendant, les <a class="lien" href="{% url 'epreuves' %}">anciens sujets</a> donnent une bonne idée du niveau attendu.</p>
+      {% if user.is_staff %}<p class="vide" style="margin-top:12px;"><a class="lien" href="/admin/core/presentation/add/">Rédiger la présentation</a></p>{% endif %}
     </div>
     {% endif %}
   </section>
 
   {% if parrain_actuel %}
-  <section>
-    <div class="section-title">Le Parrain — Édition {{ parrain_actuel.annee }}</div>
-    <div style="display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start;margin-top:32px;">
-      <div style="text-align:center;">
-        {% if parrain_actuel.photo %}
-        <img src="{{ parrain_actuel.photo.url }}" alt="{{ parrain_actuel.nom_complet }}"
-             style="width:100%;max-width:300px;border-radius:12px;box-shadow:0 12px 40px rgba(10,34,64,0.15);">
-        {% else %}
-        <div style="width:240px;height:280px;background:var(--gris);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:64px;margin:0 auto;">👤</div>
-        {% endif %}
-      </div>
-      <div>
-        <h2 style="font-family:'Playfair Display',serif;font-size:30px;color:var(--bleu);margin-bottom:8px;">{{ parrain_actuel.nom_complet }}</h2>
-        {% if parrain_actuel.titre %}
-        <p style="color:var(--or);font-weight:600;font-size:17px;margin-bottom:20px;">{{ parrain_actuel.titre }}</p>
-        {% endif %}
-        <div style="font-size:16px;color:var(--texte-doux);line-height:1.9;white-space:pre-line;">{{ parrain_actuel.biographie }}</div>
-      </div>
+  <section class="parrain-p" id="parrain" aria-labelledby="titre-parrain">
+    {% if parrain_actuel.photo %}
+    <img src="{{ parrain_actuel.photo.url }}" alt="Portrait de {{ parrain_actuel.nom_complet }}">
+    {% else %}
+    <div class="sans-photo" aria-hidden="true">{{ parrain_actuel.prenom|first }}{{ parrain_actuel.nom|first }}</div>
+    {% endif %}
+    <div>
+      <p class="parrain-role">Parrain de l'édition {{ parrain_actuel.annee }}</p>
+      <h2 class="titre-section" id="titre-parrain">{{ parrain_actuel.nom_complet }}</h2>
+      {% if parrain_actuel.titre %}<p class="parrain-titre">{{ parrain_actuel.titre }}</p>{% endif %}
+      <div class="lecture">{{ parrain_actuel.biographie }}</div>
     </div>
   </section>
   {% endif %}

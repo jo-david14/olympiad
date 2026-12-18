@@ -4,14 +4,21 @@ from django.conf import settings
 from django.templatetags.static import static
 
 from .archive_epreuves import ARCHIVE, CLASSES, EDITIONS
-from .models import Presentation, Parrain, Coordinateur, Epreuve, Matiere, Message, Article, Laureat
+from .models import Presentation, Parrain, Epreuve, Article, Message
 
 def accueil(request):
-    parrain_actuel = Parrain.objects.filter(actuel=True).first()
-    articles_recents = Article.objects.filter(statut='publie')[:3]
+    sujets_par_annee = {}
+    for an, cl, _ in ARCHIVE:
+        sujets_par_annee.setdefault(an, []).append(CLASSES[cl])
+    editions = [
+        {'annee': an, 'edition': EDITIONS[an], 'classes': sorted(sujets_par_annee.get(an, []))}
+        for an in sorted(EDITIONS)
+    ]
     return render(request, 'core/accueil.html', {
-        'parrain_actuel': parrain_actuel,
-        'articles_recents': articles_recents,
+        'parrain_actuel': Parrain.objects.filter(actuel=True).first(),
+        'articles_recents': Article.objects.filter(statut='publie')[:3],
+        'editions': editions,
+        'extrait_pdf': static('core/epreuves/terminale/2025-sujet.pdf'),
     })
 
 
@@ -19,12 +26,6 @@ def presentation(request):
     return render(request, 'core/presentation.html', {
         'presentation': Presentation.objects.first(),
         'parrain_actuel': Parrain.objects.filter(actuel=True).first(),
-    })
-
-
-def coordinateurs(request):
-    return render(request, 'core/coordinateurs.html', {
-        'coordinateurs': Coordinateur.objects.all()
     })
 
 
@@ -75,18 +76,15 @@ def epreuves(request):
 
 
 def contact(request):
+    valeurs = {}
     if request.method == 'POST':
-        nom = request.POST.get('nom', '').strip()
-        email = request.POST.get('email', '').strip()
-        sujet = request.POST.get('sujet', '').strip()
-        msg = request.POST.get('message', '').strip()
-        if nom and email and sujet and msg:
-            Message.objects.create(nom=nom, email=email, sujet=sujet, message=msg)
-            messages.success(request, 'Message envoyé avec succès !')
+        valeurs = {k: request.POST.get(k, '').strip() for k in ('nom', 'email', 'sujet', 'message')}
+        if all(valeurs.values()):
+            Message.objects.create(**valeurs)
+            messages.success(request, "Message envoyé. L'équipe d'organisation vous répondra par email.")
             return redirect('contact')
-        else:
-            messages.error(request, 'Veuillez remplir tous les champs.')
-    return render(request, 'core/contact.html')
+        messages.error(request, 'Remplissez tous les champs pour envoyer votre message.')
+    return render(request, 'core/contact.html', {'valeurs': valeurs})
 
 
 def blog_liste(request):
@@ -100,33 +98,4 @@ def blog_detail(request, slug):
     return render(request, 'core/blog_detail.html', {
         'article': article,
         'articles_recents': Article.objects.filter(statut='publie').exclude(pk=article.pk)[:4],
-    })
-
-def laureats(request):
-    annee = request.GET.get('annee')
-    classe = request.GET.get('classe')
-
-    qs = Laureat.objects.select_related('matiere').all()
-    if annee:
-        qs = qs.filter(annee=annee)
-    if classe:
-        qs = qs.filter(classe=classe)
-
-    annees = Laureat.objects.values_list('annee', flat=True).distinct().order_by('-annee')
-
-    # Grouper par année puis par classe
-    from itertools import groupby
-    laureats_grouped = {}
-    for laureat in qs.order_by('-annee', 'classe', 'rang'):
-        an = laureat.annee
-        cl = laureat.get_classe_display()
-        if an not in laureats_grouped:
-            laureats_grouped[an] = {'Première': [], 'Terminale': []}
-        laureats_grouped[an][cl].append(laureat)
-
-    return render(request, 'core/laureats.html', {
-        'laureats_grouped': laureats_grouped,
-        'annees': annees,
-        'filtre_annee': annee,
-        'filtre_classe': classe,
     })

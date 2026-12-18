@@ -61,14 +61,11 @@
       .nav-links .nav-cta { margin-left: 0; margin-top: 8px; text-align: center; }
     }
 
-    .hero { background: linear-gradient(135deg, var(--bleu) 0%, #004E9A 55%, #0065B3 100%); color: white; padding: 90px 32px 70px; text-align: center; position: relative; overflow: hidden; }
-    .hero::before { content: ''; position: absolute; inset: 0; opacity: 0.04; background-image: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px), repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px); }
-    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--or), #E8B84B, var(--or)); }
-    .hero-content { position: relative; max-width: 680px; margin: 0 auto; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: var(--or-clair); font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 7px 20px; border-radius: 30px; margin-bottom: 24px; }
-    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5.5vw, 58px); font-weight: 700; line-height: 1.1; margin-bottom: 20px; letter-spacing: -0.5px; }
-    .hero h1 em { color: var(--or-clair); font-style: normal; }
-    .hero p { font-size: 16px; opacity: 0.78; max-width: 480px; margin: 0 auto; font-weight: 300; }
+    /* En-tête de page : bandeau bleu uni, aligné à gauche */
+    .hero { background: var(--bleu); color: white; padding: 64px 32px 56px; border-bottom: 3px solid var(--or); }
+    .hero-content { max-width: 1136px; margin: 0 auto; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 6vw, 64px); font-weight: 600; line-height: 1.05; letter-spacing: -0.5px; margin-bottom: 16px; max-width: 16ch; }
+    .hero p { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.8); max-width: 56ch; font-weight: 300; }
 
     main { max-width: 1200px; margin: 0 auto; padding: 64px 32px; }
     .section-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--or); margin-bottom: 10px; }
@@ -87,21 +84,68 @@
     .btn-outline { background: transparent; border: 1.5px solid var(--bleu); color: var(--bleu); }
     .btn-outline:hover { background: var(--bleu); color: white; }
 
+    /* Copie d'examen : réglure Seyès et marge rouge */
+    :root { --seyes-fin: #EAEFF8; --seyes: #D5DDF0; --marge: #C8434B; }
+    .copie {
+      position: relative; padding: 16px 20px 18px 54px; border: 1px solid var(--seyes); border-radius: 2px; color: var(--texte);
+      background-color: white;
+      background-image:
+        linear-gradient(90deg, transparent 37px, var(--marge) 37px, var(--marge) 39px, transparent 39px),
+        repeating-linear-gradient(90deg, transparent 0 31px, var(--seyes-fin) 31px 32px),
+        repeating-linear-gradient(180deg, transparent 0 31px, var(--seyes) 31px 32px),
+        repeating-linear-gradient(180deg, transparent 0 7px, var(--seyes-fin) 7px 8px);
+      background-position: 0 0, 39px 0, 0 0, 0 0;
+    }
+
+    /* Titres de section */
+    .titre-section { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600; color: var(--bleu); line-height: 1.15; }
+    .lien { color: var(--bleu-vif); font-weight: 600; text-decoration: none; }
+    .lien:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Index : colonne de dates à gauche, contenu à droite */
+    .index { list-style: none; border-top: 2px solid var(--bleu); }
+    .index li { border-bottom: 1px solid var(--gris-bord); }
+    .index a { display: grid; grid-template-columns: 136px minmax(0, 1fr) auto; gap: 8px 20px; align-items: start; padding: 24px 0; text-decoration: none; color: inherit; }
+    .index a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .index time { font-family: 'Cormorant Garamond', serif; color: var(--bleu); line-height: 1; font-variant-numeric: oldstyle-nums; }
+    .index time strong { display: block; font-size: 40px; font-weight: 600; }
+    .index time span { display: block; margin-top: 6px; font-size: 17px; font-style: italic; color: var(--texte-doux); }
+    .index h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--bleu); line-height: 1.2; margin-bottom: 6px; }
+    .index p { color: var(--texte-doux); font-size: 15px; max-width: 64ch; }
+    .index img { width: 160px; height: 104px; object-fit: cover; border-radius: 4px; }
+    @media (max-width: 640px) {
+      .index a { grid-template-columns: 1fr; }
+      .index time { display: flex; gap: 10px; align-items: baseline; }
+      .index time strong { font-size: 22px; }
+      .index time span { margin: 0; }
+      .index img { width: 100%; height: 180px; grid-row: 1; }
+    }
+
+    /* Champs de formulaire */
+    .champ { display: block; margin-bottom: 20px; }
+    .champ > span { display: block; font-size: 14px; font-weight: 600; color: var(--bleu); margin-bottom: 6px; }
+    .champ input, .champ textarea { width: 100%; padding: 12px 14px; border: 1px solid #C5CEDB; border-radius: 6px; font: inherit; font-size: 15px; color: var(--texte); background: white; }
+    .champ textarea { resize: vertical; min-height: 160px; }
+    .champ input:focus, .champ textarea:focus { outline: none; border-color: var(--bleu-vif); box-shadow: 0 0 0 3px rgba(0,101,179,0.18); }
+
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+
     .messages-list { list-style: none; max-width: 1200px; margin: 16px auto; padding: 0 32px; }
     .messages-list li { padding: 13px 20px; border-radius: 8px; margin-bottom: 10px; font-weight: 500; font-size: 14px; }
     .messages-list .success { background: #EAF7EF; color: #1A6B3A; border-left: 4px solid #28a745; }
     .messages-list .error { background: #FEF0F0; color: #8B1A1A; border-left: 4px solid #dc3545; }
 
     footer { background: var(--bleu); color: rgba(255,255,255,0.7); padding: 52px 32px 24px; margin-top: 80px; }
-    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2.5fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-inner { max-width: 1136px; margin: 0 auto; display: grid; grid-template-columns: 2.5fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .footer-logo { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
     .footer-logo img { height: 42px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; }
     .footer-logo-text strong { font-family: 'Cormorant Garamond', serif; color: white; font-size: 18px; display: block; }
     .footer-logo-text small { font-size: 11px; opacity: 0.55; letter-spacing: 1px; text-transform: uppercase; }
-    footer h4 { color: rgba(255,255,255,0.4); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; margin-bottom: 16px; }
+    footer h4 { color: rgba(255,255,255,0.5); font-size: 13px; font-weight: 600; margin-bottom: 14px; }
     footer a { color: rgba(255,255,255,0.65); text-decoration: none; display: block; margin-bottom: 10px; font-size: 13.5px; transition: color 0.2s; }
     footer a:hover { color: var(--or-clair); }
-    .footer-bottom { max-width: 1200px; margin: 22px auto 0; display: flex; justify-content: space-between; font-size: 12px; opacity: 0.4; }
+    .footer-bottom { max-width: 1136px; margin: 22px auto 0; display: flex; justify-content: space-between; font-size: 12px; opacity: 0.4; }
     @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr; gap: 28px; } }
   </style>
 </head>
@@ -126,14 +170,12 @@
         <small>Excellence académique</small>
       </div>
     </a>
-    <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <button class="nav-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu" onclick="this.setAttribute('aria-expanded', document.getElementById('menu').classList.toggle('open'))">
       <span></span><span></span><span></span>
     </button>
-    <div class="nav-links">
+    <div class="nav-links" id="menu">
       <a href="{% url 'accueil' %}" {% if request.resolver_match.url_name == 'accueil' %}class="active"{% endif %}>Accueil</a>
       <a href="{% url 'presentation' %}" {% if request.resolver_match.url_name == 'presentation' %}class="active"{% endif %}>Présentation</a>
-      <a href="{% url 'coordinateurs' %}" {% if request.resolver_match.url_name == 'coordinateurs' %}class="active"{% endif %}>Coordinateurs</a>
-      <a href="{% url 'laureats' %}" {% if request.resolver_match.url_name == 'laureats' %}class="active"{% endif %}>Lauréats</a>
       <a href="{% url 'epreuves' %}" {% if request.resolver_match.url_name == 'epreuves' %}class="active"{% endif %}>Épreuves</a>
       <a href="{% url 'blog_liste' %}" {% if 'blog' in request.resolver_match.url_name %}class="active"{% endif %}>Blog</a>
       <a href="{% url 'contact' %}" class="nav-cta {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a>
@@ -166,8 +208,6 @@
     <div>
       <h4>Navigation</h4>
       <a href="{% url 'presentation' %}">Présentation</a>
-      <a href="{% url 'coordinateurs' %}">Coordinateurs</a>
-      <a href="{% url 'laureats' %}">Lauréats</a>
       <a href="{% url 'epreuves' %}">Épreuves</a>
       <a href="{% url 'blog_liste' %}">Blog</a>
       <a href="{% url 'contact' %}">Contact</a>
@@ -178,7 +218,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© {% now "Y" %} Olympiades ENSAE — Tous droits réservés</span>
+    <span>© {% now "Y" %} Olympiades ENSAE</span>
   </div>
 </footer>
 
