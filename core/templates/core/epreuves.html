@@ -1,7 +1,14 @@
 {% extends 'core/base.html' %}
+{% load icones %}
 {% block title %}Épreuves — Olympiades{% endblock %}
 
 {% block content %}
+<style>
+  .ep-icone { width:50px;height:50px;background:linear-gradient(135deg,var(--bleu),var(--bleu-vif));color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+  .ep-tag { display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 10px;border-radius:10px; }
+  .ep-btn { display:inline-flex;align-items:center;gap:7px;padding:9px 18px;font-size:13px; }
+  .ep-btn svg, .ep-tag svg { flex-shrink:0; }
+</style>
 <div class="hero">
   <div class="hero-content">
     <div class="hero-badge">Archive</div>
@@ -41,8 +48,8 @@
       </select>
     </div>
     <div style="display:flex;gap:10px;">
-      <button type="submit" class="btn btn-primary">Filtrer</button>
-      <a href="{% url 'epreuves' %}" class="btn btn-outline">Réinitialiser</a>
+      <button type="submit" class="btn btn-primary ep-btn">{% icone 'filtre' 16 %}Filtrer</button>
+      <a href="{% url 'epreuves' %}" class="btn btn-outline ep-btn">{% icone 'reinitialiser' 16 %}Réinitialiser</a>
     </div>
   </form>
 
@@ -52,30 +59,30 @@
     {% for ep in epreuves %}
     <div class="card" style="padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
       <div style="display:flex;align-items:center;gap:16px;flex:1;">
-        <div style="width:50px;height:50px;background:linear-gradient(135deg,var(--bleu),var(--bleu-moyen));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">📄</div>
+        <div class="ep-icone" title="{{ ep.matiere.nom }}">{% icone_matiere ep.matiere 26 %}</div>
         <div>
           <h3 style="font-size:16px;font-weight:600;color:var(--bleu);margin-bottom:4px;">{{ ep.titre }}</h3>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <span style="font-size:12px;background:rgba(10,34,64,0.08);color:var(--bleu);padding:2px 10px;border-radius:10px;">{{ ep.matiere.nom }}</span>
-            <span style="font-size:12px;background:rgba(200,150,62,0.12);color:var(--or);padding:2px 10px;border-radius:10px;">{{ ep.annee }}</span>
-            <span style="font-size:12px;background:var(--gris);color:var(--texte-doux);padding:2px 10px;border-radius:10px;">{{ ep.get_niveau_display }}</span>
+            <span class="ep-tag" style="background:rgba(10,34,64,0.08);color:var(--bleu);">{% icone_matiere ep.matiere 13 %}{{ ep.matiere.nom }}</span>
+            <span class="ep-tag" style="background:rgba(200,150,62,0.12);color:var(--or);">{% icone 'calendrier' 13 %}{{ ep.annee }}</span>
+            <span class="ep-tag" style="background:var(--gris-bg);color:var(--texte-doux);">{% icone 'niveau' 13 %}{{ ep.get_niveau_display }}</span>
           </div>
         </div>
       </div>
       <div style="display:flex;gap:10px;flex-shrink:0;">
-        <a href="{{ ep.fichier_epreuve.url }}" target="_blank" class="btn btn-primary" style="padding:9px 18px;font-size:13px;">⬇ Épreuve</a>
+        <a href="{{ ep.fichier_epreuve.url }}" target="_blank" class="btn btn-primary ep-btn">{% icone 'telecharger' 16 %}Épreuve</a>
         {% if ep.fichier_correction %}
-        <a href="{{ ep.fichier_correction.url }}" target="_blank" class="btn btn-outline" style="padding:9px 18px;font-size:13px;">✓ Correction</a>
+        <a href="{{ ep.fichier_correction.url }}" target="_blank" class="btn btn-outline ep-btn">{% icone 'correction' 16 %}Correction</a>
         {% else %}
-        <span style="padding:9px 18px;font-size:13px;color:#aaa;border:2px solid #eee;border-radius:8px;">Pas de correction</span>
+        <span class="ep-btn" style="color:#aaa;border:2px solid #eee;border-radius:8px;">{% icone 'sans-correction' 16 %}Pas de correction</span>
         {% endif %}
       </div>
     </div>
     {% endfor %}
   </div>
   {% else %}
-  <div style="background:var(--gris);border-radius:12px;padding:60px;text-align:center;color:var(--texte-doux);">
-    <div style="font-size:56px;margin-bottom:16px;">📁</div>
+  <div style="background:var(--gris-bg);border-radius:12px;padding:60px;text-align:center;color:var(--texte-doux);">
+    <div style="color:var(--bleu);opacity:.55;margin-bottom:16px;display:flex;justify-content:center;">{% icone 'dossier-vide' 56 %}</div>
     <h3 style="font-family:'Playfair Display',serif;color:var(--bleu);margin-bottom:10px;">Aucune épreuve disponible</h3>
     <p>{% if filtre_annee or filtre_matiere or filtre_niveau %}Aucune épreuve ne correspond à votre recherche.{% else %}Les épreuves seront ajoutées prochainement.{% endif %}</p>
   </div>
