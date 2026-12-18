@@ -4,44 +4,45 @@
 
 {% block content %}
 <style>
+  :root[data-theme="sombre"] .une { background: #08284D; }
   .une { background: var(--bleu); color: white; border-bottom: 3px solid var(--or); padding: 72px 32px; }
   .une-inner { max-width: 1136px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; }
   .une h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 5.6vw, 68px); font-weight: 600; line-height: 1.02; letter-spacing: -0.5px; margin-bottom: 20px; }
   .une-intro { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.82); font-weight: 300; max-width: 44ch; margin-bottom: 32px; }
   .une-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .une-actions .btn-clair { background: white; color: var(--bleu); }
-  .une-actions .btn-clair:hover { background: var(--bleu-clair); }
+  .une-actions .btn-clair { background: #FFFFFF; color: #003B73; }
+  .une-actions .btn-clair:hover { background: #E8F1FA; }
   .une-actions .btn-trait { color: white; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.55); background: transparent; }
   .une-actions .btn-trait:hover { box-shadow: inset 0 0 0 1.5px white; }
 
   /* L'énoncé sur copie */
   .enonce { margin: 0; box-shadow: 0 24px 60px rgba(0, 20, 50, 0.35); transform: rotate(-1.2deg); }
-  .enonce-titre { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--bleu); line-height: 32px; margin: -2px 0 0; }
-  .enonce blockquote { font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 32px; color: #1d2433; margin: 0; }
+  .enonce-titre { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--encre); line-height: 32px; margin: -2px 0 0; }
+  .enonce blockquote { font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 32px; color: var(--texte); margin: 0; }
   .enonce blockquote p + p { margin-top: 0; }
   .enonce .indication { font-style: italic; color: var(--texte-doux); }
   .enonce figcaption { margin-top: 14px; font-size: 13.5px; line-height: 32px; color: var(--texte-doux); }
-  .enonce figcaption a { color: var(--bleu-vif); font-weight: 600; }
+  .enonce figcaption a { color: var(--lien); font-weight: 600; }
 
   /* Frise des éditions */
   .frise { margin-bottom: 88px; }
   .frise-tete { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 24px; }
-  .frise ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--bleu); }
+  .frise ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--trait-fort); }
   .frise li a { display: block; padding: 20px 16px 4px 0; text-decoration: none; color: inherit; position: relative; }
-  .frise li a::before { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--gris-bg); border: 2px solid var(--bleu); }
+  .frise li a::before { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--gris-bg); border: 2px solid var(--trait-fort); }
   .frise li:last-child a::before { background: var(--or); border-color: var(--or); }
-  .frise strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; color: var(--bleu); line-height: 1; font-variant-numeric: oldstyle-nums; }
+  .frise strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; color: var(--encre); line-height: 1; font-variant-numeric: oldstyle-nums; }
   .frise em { display: block; font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--texte-doux); margin: 6px 0 4px; }
   .frise span { font-size: 13.5px; color: var(--texte-doux); }
-  .frise li a:hover strong { color: var(--bleu-vif); }
+  .frise li a:hover strong { color: var(--lien); }
 
   /* Parrain */
   .parrain { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; align-items: start; margin-bottom: 88px; }
   .parrain img, .parrain .sans-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: var(--bleu-clair); }
-  .parrain .sans-photo { display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 72px; color: var(--bleu); }
+  .parrain .sans-photo { display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 72px; color: var(--encre); }
   .parrain-role { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; color: var(--texte-doux); margin-bottom: 4px; }
   .parrain h2 { margin-bottom: 6px; }
-  .parrain-titre { color: var(--bleu-vif); font-weight: 600; font-size: 15px; margin-bottom: 18px; }
+  .parrain-titre { color: var(--lien); font-weight: 600; font-size: 15px; margin-bottom: 18px; }
   .parrain-bio { color: var(--texte-doux); font-size: 16px; line-height: 1.8; max-width: 64ch; margin-bottom: 20px; }
 
   .articles-tete { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 20px; }
@@ -50,7 +51,7 @@
     .une { padding: 48px 24px 56px; }
     .une-inner { grid-template-columns: 1fr; gap: 44px; }
     .enonce { transform: none; }
-    .frise ol { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--bleu); margin-left: 6px; }
+    .frise ol { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--trait-fort); margin-left: 6px; }
     .frise li a { padding: 0 0 22px 24px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
     .frise li a::before { top: 6px; left: -8px; }
     .frise strong { font-size: 30px; }

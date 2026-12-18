@@ -8,25 +8,25 @@
   .article { max-width: 720px; margin: 0 auto; padding: 56px 32px 0; }
   .article-retour { display: inline-block; margin-bottom: 40px; font-size: 14px; }
   .article-meta { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: var(--texte-doux); margin-bottom: 12px; }
-  .article h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 5vw, 52px); font-weight: 600; color: var(--bleu); line-height: 1.08; letter-spacing: -0.3px; margin-bottom: 24px; }
-  .article-chapo { font-family: 'Cormorant Garamond', serif; font-size: 23px; line-height: 1.5; color: #2c3445; padding-bottom: 32px; margin-bottom: 36px; border-bottom: 2px solid var(--bleu); }
+  .article h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 5vw, 52px); font-weight: 600; color: var(--encre); line-height: 1.08; letter-spacing: -0.3px; margin-bottom: 24px; }
+  .article-chapo { font-family: 'Cormorant Garamond', serif; font-size: 23px; line-height: 1.5; color: var(--texte); padding-bottom: 32px; margin-bottom: 36px; border-bottom: 2px solid var(--trait-fort); }
   .article-image { margin: 0 0 40px; }
   .article-image img { width: 100%; max-height: 480px; object-fit: cover; display: block; border-radius: 4px; }
 
   .article-content { font-size: 17px; line-height: 1.8; color: var(--texte); }
   .article-content > * { max-width: 66ch; }
-  .article-content h2, .article-content h3, .article-content h4 { font-family: 'Cormorant Garamond', serif; color: var(--bleu); font-weight: 600; line-height: 1.2; margin: 40px 0 12px; }
+  .article-content h2, .article-content h3, .article-content h4 { font-family: 'Cormorant Garamond', serif; color: var(--encre); font-weight: 600; line-height: 1.2; margin: 40px 0 12px; }
   .article-content h2 { font-size: 30px; }
   .article-content h3 { font-size: 24px; }
   .article-content p { margin-bottom: 20px; }
   .article-content img { max-width: 100%; height: auto; border-radius: 4px; margin: 24px 0; display: block; }
-  .article-content a { color: var(--bleu-vif); text-underline-offset: 3px; }
+  .article-content a { color: var(--lien); text-underline-offset: 3px; }
   .article-content ul, .article-content ol { padding-left: 24px; margin-bottom: 20px; }
   .article-content li { margin-bottom: 6px; }
-  .article-content blockquote { font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.5; color: var(--bleu); margin: 32px 0; padding-left: 24px; border-left: 2px solid var(--or); }
+  .article-content blockquote { font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.5; color: var(--encre); margin: 32px 0; padding-left: 24px; border-left: 2px solid var(--or); }
   .article-content table { width: 100%; max-width: none; border-collapse: collapse; margin: 28px 0; font-size: 15px; }
   .article-content th, .article-content td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--gris-bord); }
-  .article-content th { color: var(--bleu); font-weight: 600; border-bottom: 2px solid var(--bleu); }
+  .article-content th { color: var(--encre); font-weight: 600; border-bottom: 2px solid var(--trait-fort); }
 
   .article-suite { max-width: 1200px; margin: 80px auto 0; padding: 0 32px; }
   .article-suite h2 { margin-bottom: 20px; }
@@ -37,7 +37,7 @@
   <a href="{% url 'blog_liste' %}" class="lien article-retour">Tous les articles</a>
   <p class="article-meta">Publié le <time datetime="{{ article.date_publication|date:'Y-m-d' }}">{{ article.date_publication|date:"j F Y" }}</time>, par {{ article.auteur }}</p>
   <h1>{{ article.titre }}</h1>
-  {% if article.resume %}<p class="article-chapo">{{ article.resume }}</p>{% else %}<div style="border-bottom:2px solid var(--bleu);margin-bottom:36px;"></div>{% endif %}
+  {% if article.resume %}<p class="article-chapo">{{ article.resume }}</p>{% else %}<div style="border-bottom:2px solid var(--trait-fort);margin-bottom:36px;"></div>{% endif %}
 
   {% if article.image_une %}
   <figure class="article-image"><img loading="lazy" decoding="async" src="{{ article.image_une.url }}" alt=""></figure>
