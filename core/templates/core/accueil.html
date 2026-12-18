@@ -1,139 +1,146 @@
 {% extends 'core/base.html' %}
+{% load icones %}
 {% block title %}Accueil — Olympiades ENSAE{% endblock %}
 
 {% block content %}
-<div class="hero">
-  <div class="hero-content">
-    <div class="hero-badge">⭐ ENSAE · Dakar</div>
-    <h1>Les <em>Olympiades</em><br>de l'ENSAE</h1>
-    <p>Célébrer l'excellence scolaire et encourager l'émulation parmi les meilleurs élèves.</p>
+<style>
+  .une { background: var(--bleu); color: white; border-bottom: 3px solid var(--or); padding: 72px 32px; }
+  .une-inner { max-width: 1136px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; }
+  .une h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 5.6vw, 68px); font-weight: 600; line-height: 1.02; letter-spacing: -0.5px; margin-bottom: 20px; }
+  .une-intro { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.82); font-weight: 300; max-width: 44ch; margin-bottom: 32px; }
+  .une-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .une-actions .btn-clair { background: white; color: var(--bleu); }
+  .une-actions .btn-clair:hover { background: var(--bleu-clair); }
+  .une-actions .btn-trait { color: white; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.55); background: transparent; }
+  .une-actions .btn-trait:hover { box-shadow: inset 0 0 0 1.5px white; }
+
+  /* L'énoncé sur copie */
+  .enonce { margin: 0; box-shadow: 0 24px 60px rgba(0, 20, 50, 0.35); transform: rotate(-1.2deg); }
+  .enonce-titre { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--bleu); line-height: 32px; margin: -2px 0 0; }
+  .enonce blockquote { font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 32px; color: #1d2433; margin: 0; }
+  .enonce blockquote p + p { margin-top: 0; }
+  .enonce .indication { font-style: italic; color: var(--texte-doux); }
+  .enonce figcaption { margin-top: 14px; font-size: 13.5px; line-height: 32px; color: var(--texte-doux); }
+  .enonce figcaption a { color: var(--bleu-vif); font-weight: 600; }
+
+  /* Frise des éditions */
+  .frise { margin-bottom: 88px; }
+  .frise-tete { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 24px; }
+  .frise ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--bleu); }
+  .frise li a { display: block; padding: 20px 16px 4px 0; text-decoration: none; color: inherit; position: relative; }
+  .frise li a::before { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--gris-bg); border: 2px solid var(--bleu); }
+  .frise li:last-child a::before { background: var(--or); border-color: var(--or); }
+  .frise strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; color: var(--bleu); line-height: 1; font-variant-numeric: oldstyle-nums; }
+  .frise em { display: block; font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--texte-doux); margin: 6px 0 4px; }
+  .frise span { font-size: 13.5px; color: var(--texte-doux); }
+  .frise li a:hover strong { color: var(--bleu-vif); }
+
+  /* Parrain */
+  .parrain { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; align-items: start; margin-bottom: 88px; }
+  .parrain img, .parrain .sans-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: var(--bleu-clair); }
+  .parrain .sans-photo { display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 72px; color: var(--bleu); }
+  .parrain-role { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; color: var(--texte-doux); margin-bottom: 4px; }
+  .parrain h2 { margin-bottom: 6px; }
+  .parrain-titre { color: var(--bleu-vif); font-weight: 600; font-size: 15px; margin-bottom: 18px; }
+  .parrain-bio { color: var(--texte-doux); font-size: 16px; line-height: 1.8; max-width: 64ch; margin-bottom: 20px; }
+
+  .articles-tete { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 20px; }
+
+  @media (max-width: 900px) {
+    .une { padding: 48px 24px 56px; }
+    .une-inner { grid-template-columns: 1fr; gap: 44px; }
+    .enonce { transform: none; }
+    .frise ol { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--bleu); margin-left: 6px; }
+    .frise li a { padding: 0 0 22px 24px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .frise li a::before { top: 6px; left: -8px; }
+    .frise strong { font-size: 30px; }
+    .frise em { margin: 0; }
+    .frise span { flex-basis: 100%; }
+    .parrain { grid-template-columns: 1fr; gap: 24px; }
+    .parrain img, .parrain .sans-photo { max-width: 240px; }
+  }
+</style>
+
+<section class="une">
+  <div class="une-inner">
+    <div>
+      <h1>Les Olympiades de mathématiques de l'ENSAE</h1>
+      <p class="une-intro">Un concours de mathématiques pour les élèves de Première et de Terminale, organisé chaque année par l'Amicale des élèves et stagiaires de l'ENSAE. Chaque épreuve dure quatre heures.</p>
+      <div class="une-actions">
+        <a href="{% url 'epreuves' %}" class="btn btn-clair">{% icone 'telecharger' 16 %}Voir les anciens sujets</a>
+        <a href="{% url 'presentation' %}" class="btn btn-trait">Découvrir le concours</a>
+      </div>
+    </div>
+
+    <figure class="copie enonce">
+      <p class="enonce-titre">Exercice 1, partie 3</p>
+      <blockquote>
+        <p>On souhaite colorier tout le plan complexe à l'aide de trois couleurs : le vert, le jaune et le rouge.</p>
+        <p>Montrer par l'absurde qu'on ne peut pas effectuer ce coloriage de façon à ce que deux points du plan situés à distance 1 l'un de l'autre soient toujours de couleur différente.</p>
+        <p class="indication">Indication : montrez que deux points distants de √3 sont toujours de la même couleur.</p>
+      </blockquote>
+      <figcaption>Sujet de Terminale, édition 2025. <a href="{{ extrait_pdf }}" target="_blank" rel="noopener">Lire le sujet complet (PDF)</a></figcaption>
+    </figure>
   </div>
-</div>
+</section>
 
 <main>
 
-  <!-- SECTION PARRAIN -->
+  <section class="frise" aria-labelledby="titre-frise">
+    <div class="frise-tete">
+      <h2 class="titre-section" id="titre-frise">{{ editions|length }} éditions depuis {{ editions.0.annee }}</h2>
+      <a href="{% url 'epreuves' %}" class="lien">Tous les sujets et corrigés</a>
+    </div>
+    <ol>
+      {% for ed in editions %}
+      <li>
+        <a href="{% url 'epreuves' %}#ed-{{ ed.annee }}">
+          <strong>{{ ed.annee }}</strong>
+          <em>{{ ed.edition }}</em>
+          <span>{% if ed.classes %}Sujet{{ ed.classes|length|pluralize }} de {{ ed.classes|join:" et de " }}{% else %}Sujets à venir{% endif %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
   {% if parrain_actuel %}
-  <section style="margin-bottom:80px;">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
-
-      <!-- Photo -->
-      <div style="position:relative;">
-        <div style="position:absolute;top:-16px;left:-16px;width:100%;height:100%;border:2px solid var(--or);border-radius:14px;opacity:0.3;"></div>
-        {% if parrain_actuel.photo %}
-        <img src="{{ parrain_actuel.photo.url }}" alt="{{ parrain_actuel.nom_complet }}"
-             style="width:100%;border-radius:12px;box-shadow:0 24px 64px rgba(0,59,115,0.18);position:relative;">
-        {% else %}
-        <div style="width:100%;aspect-ratio:3/4;background:var(--bleu-clair);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:80px;">👤</div>
-        {% endif %}
-        <div style="position:absolute;bottom:20px;left:20px;right:20px;background:white;border-radius:8px;padding:14px 18px;box-shadow:0 8px 24px rgba(0,0,0,0.12);">
-          <p style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--or);margin-bottom:3px;">Parrain {{ parrain_actuel.annee }}</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--bleu);">{{ parrain_actuel.nom_complet }}</p>
-        </div>
-      </div>
-
-      <!-- Texte -->
-      <div>
-        <div class="section-label">Parrain de l'édition {{ parrain_actuel.annee }}</div>
-        <div class="section-title">{{ parrain_actuel.nom_complet }}</div>
-        <div class="section-divider"></div>
-        {% if parrain_actuel.titre %}
-        <p style="color:var(--bleu-vif);font-weight:600;font-size:14px;margin-bottom:20px;letter-spacing:0.3px;">{{ parrain_actuel.titre }}</p>
-        {% endif %}
-        <p style="color:var(--texte-doux);line-height:1.85;font-size:15px;">{{ parrain_actuel.biographie|truncatewords:70 }}</p>
-        <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;">
-          <a href="{% url 'presentation' %}" class="btn btn-primary">Lire la biographie complète</a>
-        </div>
-      </div>
-
+  <section class="parrain" aria-labelledby="titre-parrain">
+    {% if parrain_actuel.photo %}
+    <img src="{{ parrain_actuel.photo.url }}" alt="Portrait de {{ parrain_actuel.nom_complet }}">
+    {% else %}
+    <div class="sans-photo" aria-hidden="true">{{ parrain_actuel.prenom|first }}{{ parrain_actuel.nom|first }}</div>
+    {% endif %}
+    <div>
+      <p class="parrain-role">Parrain de l'édition {{ parrain_actuel.annee }}</p>
+      <h2 class="titre-section" id="titre-parrain">{{ parrain_actuel.nom_complet }}</h2>
+      {% if parrain_actuel.titre %}<p class="parrain-titre">{{ parrain_actuel.titre }}</p>{% endif %}
+      <p class="parrain-bio">{{ parrain_actuel.biographie|truncatewords:70 }}</p>
+      <a href="{% url 'presentation' %}#parrain" class="lien">Lire sa biographie</a>
     </div>
   </section>
   {% endif %}
 
-  <!-- SÉPARATEUR -->
-  <div style="border-top:1px solid var(--gris-bord);margin-bottom:72px;"></div>
-
-  <!-- LIENS RAPIDES -->
-  <section style="margin-bottom:80px;">
-    <div style="text-align:center;margin-bottom:44px;">
-      <div class="section-label" style="text-align:center;">Rubriques</div>
-      <div class="section-title" style="text-align:center;">Explorer le site</div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
-
-      <a href="{% url 'presentation' %}" style="text-decoration:none;">
-        <div class="card" style="padding:32px 28px;">
-          <div style="width:48px;height:48px;background:var(--bleu-clair);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
-            <svg width="22" height="22" fill="none" stroke="var(--bleu-vif)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          </div>
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--bleu);margin-bottom:8px;">Présentation</h3>
-          <p style="color:var(--texte-doux);font-size:13.5px;line-height:1.6;">L'olympiade en détail et le parrain de l'édition.</p>
-        </div>
-      </a>
-
-      <a href="{% url 'coordinateurs' %}" style="text-decoration:none;">
-        <div class="card" style="padding:32px 28px;">
-          <div style="width:48px;height:48px;background:var(--bleu-clair);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
-            <svg width="22" height="22" fill="none" stroke="var(--bleu-vif)" stroke-width="2" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          </div>
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--bleu);margin-bottom:8px;">Coordinateurs</h3>
-          <p style="color:var(--texte-doux);font-size:13.5px;line-height:1.6;">Historique des coordinateurs des olympiades.</p>
-        </div>
-      </a>
-
-      <a href="{% url 'epreuves' %}" style="text-decoration:none;">
-        <div class="card" style="padding:32px 28px;">
-          <div style="width:48px;height:48px;background:var(--bleu-clair);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
-            <svg width="22" height="22" fill="none" stroke="var(--bleu-vif)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          </div>
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--bleu);margin-bottom:8px;">Épreuves</h3>
-          <p style="color:var(--texte-doux);font-size:13.5px;line-height:1.6;">Téléchargez les anciennes épreuves et corrections.</p>
-        </div>
-      </a>
-
-      <a href="{% url 'blog_liste' %}" style="text-decoration:none;">
-        <div class="card" style="padding:32px 28px;">
-          <div style="width:48px;height:48px;background:var(--bleu-clair);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
-            <svg width="22" height="22" fill="none" stroke="var(--bleu-vif)" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-          </div>
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--bleu);margin-bottom:8px;">Blog</h3>
-          <p style="color:var(--texte-doux);font-size:13.5px;line-height:1.6;">Articles et actualités des olympiades.</p>
-        </div>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- ARTICLES RÉCENTS -->
   {% if articles_recents %}
-  <section>
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;flex-wrap:wrap;gap:16px;">
-      <div>
-        <div class="section-label">Actualités</div>
-        <div class="section-title" style="margin-bottom:0;">Derniers articles</div>
-      </div>
-      <a href="{% url 'blog_liste' %}" class="btn btn-outline" style="padding:9px 20px;font-size:13px;">Voir tout →</a>
+  <section aria-labelledby="titre-articles">
+    <div class="articles-tete">
+      <h2 class="titre-section" id="titre-articles">Derniers articles</h2>
+      <a href="{% url 'blog_liste' %}" class="lien">Tous les articles</a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
+    <ul class="index">
       {% for article in articles_recents %}
-      <a href="{{ article.get_absolute_url }}" style="text-decoration:none;">
-        <div class="card">
-          {% if article.image_une %}
-          <img src="{{ article.image_une.url }}" alt="{{ article.titre }}" style="width:100%;height:180px;object-fit:cover;">
-          {% else %}
-          <div style="height:130px;background:linear-gradient(135deg,var(--bleu),var(--bleu-vif));display:flex;align-items:center;justify-content:center;">
-            <svg width="32" height="32" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+      <li>
+        <a href="{{ article.get_absolute_url }}">
+          <time datetime="{{ article.date_publication|date:'Y-m-d' }}"><strong>{{ article.date_publication|date:"j" }}</strong><span>{{ article.date_publication|date:"F Y" }}</span></time>
+          <div>
+            <h3>{{ article.titre }}</h3>
+            <p>{{ article.resume|default:article.contenu|striptags|truncatewords:28 }}</p>
           </div>
-          {% endif %}
-          <div style="padding:20px 22px;">
-            <p style="font-size:11px;color:var(--or);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;">{{ article.date_publication|date:"d F Y" }}</p>
-            <h3 style="font-family:'Cormorant Garamond',serif;color:var(--bleu);margin-bottom:9px;font-size:19px;line-height:1.25;">{{ article.titre }}</h3>
-            <p style="color:var(--texte-doux);font-size:13.5px;line-height:1.65;">{{ article.resume|default:article.contenu|truncatewords:18 }}</p>
-          </div>
-        </div>
-      </a>
+          {% if article.image_une %}<img src="{{ article.image_une.url }}" alt="">{% endif %}
+        </a>
+      </li>
       {% endfor %}
-    </div>
+    </ul>
   </section>
   {% endif %}
 

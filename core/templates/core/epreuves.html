@@ -4,118 +4,135 @@
 
 {% block content %}
 <style>
-  .ep-filtres { background:white;border:1px solid var(--gris-bord);border-radius:12px;padding:24px;margin-bottom:40px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end; }
-  .ep-filtres .champ { flex:1;min-width:150px; }
-  .ep-filtres label { display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--texte-doux);margin-bottom:8px; }
-  .ep-filtres select { width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:white; }
-  .ep-annee { display:flex;align-items:center;gap:14px;margin:36px 0 16px; }
-  .ep-annee:first-of-type { margin-top:0; }
-  .ep-annee h2 { font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--bleu);line-height:1; }
-  .ep-annee .edition { font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--or);background:var(--or-clair);padding:4px 12px;border-radius:20px; }
-  .ep-annee::after { content:'';flex:1;height:1px;background:var(--gris-bord); }
-  .ep-liste { display:grid;gap:14px; }
-  .ep-carte { background:white;border:1px solid var(--gris-bord);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;transition:box-shadow .2s,transform .2s; }
-  .ep-carte:hover { box-shadow:0 8px 24px rgba(0,59,115,.08);transform:translateY(-1px); }
-  .ep-icone { width:50px;height:50px;background:linear-gradient(135deg,var(--bleu),var(--bleu-vif));color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
-  .ep-carte h3 { font-size:16px;font-weight:600;color:var(--bleu);margin-bottom:6px; }
-  .ep-tags { display:flex;gap:8px;flex-wrap:wrap; }
-  .ep-tag { display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 10px;border-radius:10px;background:var(--gris-bg);color:var(--texte-doux); }
-  .ep-tag.mat { background:var(--bleu-clair);color:var(--bleu); }
-  .ep-tag.cls { background:rgba(184,150,46,.12);color:var(--or); }
-  .ep-btn { display:inline-flex;align-items:center;gap:7px;padding:9px 18px;font-size:13px; }
-  .ep-btn svg, .ep-tag svg, .ep-filtres svg { flex-shrink:0; }
-  .ep-indispo { color:#9aa3b2;border:2px dashed var(--gris-bord);border-radius:8px; }
-  .ep-vide { background:white;border:1px solid var(--gris-bord);border-radius:12px;padding:60px;text-align:center;color:var(--texte-doux); }
+
+  /* Barre : compteur + choix de la classe */
+  .ep-barre { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .ep-barre p { color: var(--texte-doux); font-size: 15px; margin: 0; }
+  .ep-barre p strong { color: var(--bleu); }
+  .ep-choix { display: inline-flex; background: white; border: 1px solid var(--gris-bord); border-radius: 8px; padding: 3px; }
+  .ep-choix a { padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; color: var(--texte-doux); text-decoration: none; }
+  .ep-choix a:hover { color: var(--bleu); }
+  .ep-choix a[aria-current="page"] { background: var(--bleu); color: white; }
+
+  /* Tableau des éditions */
+  .ep-tableau { display: grid; grid-template-columns: 136px repeat(var(--nb-col), minmax(0, 1fr)); column-gap: 20px; row-gap: 20px; }
+  .ep-entete { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--bleu); padding-bottom: 12px; border-bottom: 2px solid var(--bleu); }
+  .ep-edition { display: contents; }
+  .ep-entete { margin-bottom: 4px; }
+  .ep-annee { font-family: 'Cormorant Garamond', serif; color: var(--bleu); line-height: 1; padding-top: 10px; }
+  .ep-annee strong { display: block; font-size: 60px; font-weight: 600; font-variant-numeric: oldstyle-nums; letter-spacing: -1px; }
+  .ep-annee span { display: block; margin-top: 8px; font-size: 18px; font-style: italic; color: var(--texte-doux); }
+
+  .ep .copie { min-height: 100%; }
+  .copie-classe { display: none; }
+  .copie-info { font-size: 14px; color: var(--texte-doux); line-height: 32px; margin: -2px 0 10px; }
+  .copie-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .copie-lien { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 6px; font-size: 13.5px; font-weight: 600; text-decoration: none; }
+  .copie-lien small { font-weight: 400; opacity: .75; font-size: 12.5px; }
+  .copie-lien.sujet { background: var(--bleu); color: white; }
+  .copie-lien.sujet:hover { background: var(--bleu-vif); }
+  .copie-lien.corrige { background: white; color: var(--bleu); box-shadow: inset 0 0 0 1.5px var(--bleu); }
+  .copie-lien.corrige:hover { background: var(--bleu-clair); }
+  .copie-absent { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--texte-doux); font-style: italic; }
+  .ep-vide { align-self: center; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; color: #8C95A6; }
+
+  .ep a:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+
+  /* Épreuves ajoutées depuis l'administration */
+  .ep-autres { margin-top: 64px; }
+  .ep-autres h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--bleu); margin-bottom: 8px; }
+  .ep-autres li { list-style: none; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid var(--gris-bord); }
+  .ep-autres .icone { color: var(--bleu); display: flex; }
+  .ep-autres .titre { flex: 1; min-width: 200px; }
+  .ep-autres .titre strong { display: block; color: var(--bleu); font-weight: 600; }
+  .ep-autres .titre span { font-size: 13.5px; color: var(--texte-doux); }
+
+  @media (max-width: 760px) {
+    .ep-tableau { grid-template-columns: 1fr; }
+    .ep-entete { display: none; }
+    .ep-tableau { row-gap: 14px; }
+    .ep-annee { display: flex; align-items: baseline; gap: 12px; padding: 24px 0 0; margin-top: 18px; border-top: 2px solid var(--bleu); }
+    .ep-edition:first-of-type .ep-annee { margin-top: 0; }
+    .ep-annee strong { font-size: 44px; }
+    .ep-annee span { margin: 0; }
+    .ep-vide { font-size: 17px; }
+    .copie-classe { display: block; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--bleu); line-height: 32px; }
+    .copie-info { margin-top: 0; }
+  }
 </style>
 
 <div class="hero">
   <div class="hero-content">
-    <div class="hero-badge">{% icone 'dossier' 14 %} Archive</div>
-    <h1>Anciennes <em>Épreuves</em></h1>
-    <p>Sujets et corrigés des {{ nb_editions }} éditions des Olympiades ENSAE, à consulter et télécharger librement.</p>
+    <h1>Anciennes épreuves</h1>
+    <p>Les sujets de mathématiques des Olympiades ENSAE depuis la première édition, avec leurs corrigés quand ils sont publiés.</p>
   </div>
 </div>
 
-<main>
+<main class="ep">
 
-  <form method="get" class="ep-filtres">
-    <div class="champ">
-      <label>{% icone 'calendrier' 14 %} Année</label>
-      <select name="annee">
-        <option value="">Toutes les années</option>
-        {% for annee in annees %}
-        <option value="{{ annee }}" {% if filtre_annee == annee|stringformat:"s" %}selected{% endif %}>{{ annee }}</option>
-        {% endfor %}
-      </select>
-    </div>
-    <div class="champ">
-      <label>{% icone 'classe' 14 %} Classe</label>
-      <select name="classe">
-        <option value="">Toutes les classes</option>
-        <option value="premiere" {% if filtre_classe == 'premiere' %}selected{% endif %}>Première</option>
-        <option value="terminale" {% if filtre_classe == 'terminale' %}selected{% endif %}>Terminale</option>
-      </select>
-    </div>
-    {% if matieres|length > 1 %}
-    <div class="champ">
-      <label>{% icone 'matiere' 14 %} Matière</label>
-      <select name="matiere">
-        <option value="">Toutes les matières</option>
-        {% for mat in matieres %}
-        <option value="{{ mat.id }}" {% if filtre_matiere == mat.id|stringformat:"s" %}selected{% endif %}>{{ mat.nom }}</option>
-        {% endfor %}
-      </select>
-    </div>
-    {% endif %}
-    <div style="display:flex;gap:10px;">
-      <button type="submit" class="btn btn-primary ep-btn">{% icone 'filtre' 16 %}Filtrer</button>
-      <a href="{% url 'epreuves' %}" class="btn btn-outline ep-btn">{% icone 'reinitialiser' 16 %}Réinitialiser</a>
-    </div>
-  </form>
-
-  {% if par_annee %}
-  <p style="color:var(--texte-doux);margin-bottom:28px;"><strong>{{ nb_epreuves }}</strong> épreuve{{ nb_epreuves|pluralize }} trouvée{{ nb_epreuves|pluralize }}</p>
-
-  {% for groupe in par_annee %}
-  <div class="ep-annee">
-    <h2>{{ groupe.annee }}</h2>
-    {% if groupe.edition %}<span class="edition">{{ groupe.edition }}</span>{% endif %}
+  <div class="ep-barre">
+    <p><strong>{{ nb_sujets }} sujet{{ nb_sujets|pluralize }}</strong> à télécharger en PDF</p>
+    <nav class="ep-choix" aria-label="Afficher la classe">
+      <a href="{% url 'epreuves' %}" {% if not filtre_classe %}aria-current="page"{% endif %}>Toutes</a>
+      {% for cle, nom in classes.items %}
+      <a href="?classe={{ cle }}" {% if filtre_classe == cle %}aria-current="page"{% endif %}>{{ nom }}</a>
+      {% endfor %}
+    </nav>
   </div>
-  <div class="ep-liste">
-    {% for ep in groupe.epreuves %}
-    <div class="ep-carte">
-      <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:240px;">
-        <div class="ep-icone" title="{{ ep.matiere }}">{% icone_matiere ep.matiere 26 %}</div>
-        <div>
-          <h3>{{ ep.titre }}</h3>
-          <div class="ep-tags">
-            <span class="ep-tag mat">{% icone_matiere ep.matiere 13 %}{{ ep.matiere }}</span>
-            <span class="ep-tag cls">{% icone 'classe' 13 %}{{ ep.niveau }}</span>
-            {% if ep.duree %}<span class="ep-tag">{% icone 'horloge' 13 %}{{ ep.duree }}</span>{% endif %}
+
+  <div class="ep-tableau" style="--nb-col: {{ colonnes|length }};">
+    <div class="ep-entete" aria-hidden="true"></div>
+    {% for cle, nom in colonnes %}<div class="ep-entete" aria-hidden="true">{{ nom }}</div>{% endfor %}
+
+    {% for ed in editions %}
+    <section class="ep-edition" aria-labelledby="ed-{{ ed.annee }}">
+      <h2 class="ep-annee" id="ed-{{ ed.annee }}"><strong>{{ ed.annee }}</strong><span>{{ ed.edition }}</span></h2>
+      {% for c in ed.cellules %}
+        {% if c.sujet %}
+        <article class="copie" aria-label="{{ c.classe_nom }} {{ ed.annee }}">
+          <h3 class="copie-classe">{{ c.classe_nom }}</h3>
+          <p class="copie-info">Mathématiques, 4 heures</p>
+          <div class="copie-actions">
+            <a class="copie-lien sujet" href="{{ c.sujet.url }}" target="_blank" rel="noopener" aria-label="Télécharger le sujet {{ c.classe_nom }} {{ ed.annee }} (PDF{% if c.sujet.taille %}, {{ c.sujet.taille }}{% endif %})">
+              {% icone 'telecharger' 16 %}Sujet{% if c.sujet.taille %} <small>{{ c.sujet.taille }}</small>{% endif %}
+            </a>
+            {% if c.corrige %}
+            <a class="copie-lien corrige" href="{{ c.corrige.url }}" target="_blank" rel="noopener" aria-label="Télécharger le corrigé {{ c.classe_nom }} {{ ed.annee }} (PDF{% if c.corrige.taille %}, {{ c.corrige.taille }}{% endif %})">
+              {% icone 'correction' 16 %}Corrigé{% if c.corrige.taille %} <small>{{ c.corrige.taille }}</small>{% endif %}
+            </a>
+            {% else %}
+            <span class="copie-absent">Corrigé non publié</span>
+            {% endif %}
           </div>
-        </div>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        {% if ep.url_sujet %}
-        <a href="{{ ep.url_sujet }}" target="_blank" rel="noopener" class="btn btn-primary ep-btn">{% icone 'telecharger' 16 %}Sujet</a>
-        {% endif %}
-        {% if ep.url_corrige %}
-        <a href="{{ ep.url_corrige }}" target="_blank" rel="noopener" class="btn btn-outline ep-btn">{% icone 'correction' 16 %}Corrigé</a>
+        </article>
         {% else %}
-        <span class="ep-btn ep-indispo">{% icone 'sans-correction' 16 %}Corrigé indisponible</span>
+        <p class="ep-vide">Pas d'épreuve de {{ c.classe_nom }} cette année-là</p>
         {% endif %}
-      </div>
-    </div>
+      {% endfor %}
+    </section>
     {% endfor %}
   </div>
-  {% endfor %}
 
-  {% else %}
-  <div class="ep-vide">
-    <div style="color:var(--bleu);opacity:.55;margin-bottom:16px;display:flex;justify-content:center;">{% icone 'dossier-vide' 56 %}</div>
-    <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--bleu);margin-bottom:10px;">Aucune épreuve trouvée</h3>
-    <p>Aucune épreuve ne correspond à votre recherche.</p>
-  </div>
+  {% if autres_epreuves %}
+  <section class="ep-autres">
+    <h2>Autres épreuves</h2>
+    <ul>
+      {% for ep in autres_epreuves %}
+      <li>
+        <span class="icone" title="{{ ep.matiere.nom }}">{% icone_matiere ep.matiere 24 %}</span>
+        <span class="titre"><strong>{{ ep.titre }}</strong><span>{{ ep.matiere.nom }}, {{ ep.get_niveau_display }}, {{ ep.annee }}</span></span>
+        <span class="copie-actions">
+          <a class="copie-lien sujet" href="{{ ep.fichier_epreuve.url }}" target="_blank" rel="noopener">{% icone 'telecharger' 16 %}Sujet</a>
+          {% if ep.fichier_correction %}
+          <a class="copie-lien corrige" href="{{ ep.fichier_correction.url }}" target="_blank" rel="noopener">{% icone 'correction' 16 %}Corrigé</a>
+          {% else %}
+          <span class="copie-absent">Corrigé non publié</span>
+          {% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
   {% endif %}
 
 </main>
