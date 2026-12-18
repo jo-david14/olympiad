@@ -1,9 +1,9 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
+from django.conf import settings
 from django.templatetags.static import static
 
 from .archive_epreuves import ARCHIVE, CLASSES, EDITIONS
-from .templatetags.icones import cle_matiere
 from .models import Presentation, Parrain, Coordinateur, Epreuve, Matiere, Message, Article, Laureat
 
 def accueil(request):
@@ -28,78 +28,49 @@ def coordinateurs(request):
     })
 
 
+def _taille_pdf(chemin):
+    """Taille lisible d'un fichier statique (ex. « 1,3 Mo »), ou '' si introuvable."""
+    try:
+        octets = (settings.STATIC_ROOT / chemin).stat().st_size
+    except OSError:
+        return ''
+    if octets < 1024 * 1024:
+        return f"{round(octets / 1024)} ko"
+    return f"{octets / (1024 * 1024):.1f} Mo".replace('.', ',')
+
+
+def _fichier(chemin):
+    return {'url': static(chemin), 'taille': _taille_pdf(chemin)}
+
+
 def epreuves(request):
-    annee = request.GET.get('annee') or ''
-    matiere_id = request.GET.get('matiere') or ''
-    niveau = request.GET.get('niveau') or ''
     classe = request.GET.get('classe') or ''
+    if classe not in CLASSES:
+        classe = ''
+    colonnes = [classe] if classe else list(CLASSES)
 
-    matiere_choisie = Matiere.objects.filter(pk=matiere_id).first() if matiere_id.isdigit() else None
-    items = []
+    archive = {(an, cl): corrige for an, cl, corrige in ARCHIVE}
+    editions = []
+    for an in sorted(EDITIONS, reverse=True):
+        cellules = []
+        for cl in colonnes:
+            cellule = {'classe': cl, 'classe_nom': CLASSES[cl], 'sujet': None, 'corrige': None}
+            if (an, cl) in archive:
+                base = f'core/epreuves/{cl}/{an}'
+                cellule['sujet'] = _fichier(f'{base}-sujet.pdf')
+                if archive[(an, cl)]:
+                    cellule['corrige'] = _fichier(f'{base}-corrige.pdf')
+            cellules.append(cellule)
+        if any(c['sujet'] for c in cellules):
+            editions.append({'annee': an, 'edition': EDITIONS[an], 'cellules': cellules})
 
-    # Archive officielle (PDF statiques) : Mathématiques, lycée
-    archive_visible = (
-        (not niveau or niveau == 'lycee')
-        and (not matiere_id or (matiere_choisie and cle_matiere(matiere_choisie) == 'maths'))
-    )
-    if archive_visible:
-        for an, cl, a_corrige in ARCHIVE:
-            if (annee and str(an) != annee) or (classe and cl != classe):
-                continue
-            dossier = f'core/epreuves/{cl}/{an}'
-            items.append({
-                'titre': f'Olympiades ENSAE {an} — {CLASSES[cl]}',
-                'annee': an,
-                'matiere': 'Mathématiques',
-                'niveau': CLASSES[cl],
-                'duree': '4 heures',
-                'url_sujet': static(f'{dossier}-sujet.pdf'),
-                'url_corrige': static(f'{dossier}-corrige.pdf') if a_corrige else None,
-                'tri': (0 if cl == 'terminale' else 1),
-            })
-
-    # Épreuves ajoutées depuis l'admin
-    if not classe:
-        qs = Epreuve.objects.select_related('matiere').all()
-        if annee.isdigit():
-            qs = qs.filter(annee=annee)
-        if matiere_id:
-            qs = qs.filter(matiere_id=matiere_id)
-        if niveau:
-            qs = qs.filter(niveau=niveau)
-        for ep in qs:
-            items.append({
-                'titre': ep.titre,
-                'annee': ep.annee,
-                'matiere': ep.matiere.nom,
-                'niveau': ep.get_niveau_display(),
-                'duree': '',
-                'url_sujet': ep.fichier_epreuve.url if ep.fichier_epreuve else None,
-                'url_corrige': ep.fichier_correction.url if ep.fichier_correction else None,
-                'tri': 2,
-            })
-
-    items.sort(key=lambda i: (-i['annee'], i['tri']))
-    par_annee = []
-    for i in items:
-        if not par_annee or par_annee[-1]['annee'] != i['annee']:
-            par_annee.append({'annee': i['annee'], 'edition': EDITIONS.get(i['annee'], ''), 'epreuves': []})
-        par_annee[-1]['epreuves'].append(i)
-
-    annees = sorted(
-        set(Epreuve.objects.values_list('annee', flat=True)) | {a for a, _, _ in ARCHIVE},
-        reverse=True,
-    )
     return render(request, 'core/epreuves.html', {
-        'par_annee': par_annee,
-        'nb_epreuves': len(items),
-        'annees': annees,
-        'matieres': Matiere.objects.all(),
-        'filtre_annee': annee,
-        'filtre_matiere': matiere_id,
-        'filtre_niveau': niveau,
+        'editions': editions,
+        'colonnes': [(cl, CLASSES[cl]) for cl in colonnes],
+        'classes': CLASSES,
         'filtre_classe': classe,
-        'nb_editions': len(EDITIONS),
+        'nb_sujets': sum(1 for e in editions for c in e['cellules'] if c['sujet']),
+        'autres_epreuves': Epreuve.objects.select_related('matiere').all(),
     })
 
 
